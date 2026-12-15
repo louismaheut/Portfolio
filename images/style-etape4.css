@@ -1,0 +1,95 @@
+/* ========== ÉCRAN DE FIN (MODE DÉBOGAGE) ========== */
+#success-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,.95);
+    opacity: 0;
+    visibility: hidden;
+    transition: 1s ease;
+}
+#success-screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.passport-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 201;
+    width: 100%;
+    
+    /* LIGNE DE DÉBOGAGE : Affiche la zone totale */
+    border: 3px dashed red; 
+}
+
+.passport-head {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+#stamp-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    
+    /* LIGNE DE DÉBOGAGE : Affiche la ligne du tampon */
+    border: 3px dashed blue; 
+}
+
+#stamp {
+    width: min(300px, 70vw);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: scale(3);
+    transform-origin: center center;
+    
+    /* LIGNE DE DÉBOGAGE : Affiche le bloc du tampon */
+    background: rgba(0, 255, 0, 0.3);
+    border: 3px solid lime; 
+}
+
+#stamp img {
+    display: block;
+    width: 100%;
+    height: auto;
+    
+    /* LIGNE DE DÉBOGAGE : Affiche les limites de l'image PNG */
+    border: 2px solid magenta; 
+}
+
+/* Cache le texte de secours si l'image est bien là */
+#stamp:has(img) .stamp-fallback {
+    display: none; 
+}
+
+#stamp.stamp-anim {
+    animation: hitStamp .5s ease forwards;
+}
+@keyframes hitStamp {
+    0% { opacity: 0; transform: scale(3); }
+    50% { opacity: 1; transform: scale(.9); }
+    100% { opacity: 1; transform: scale(1) rotate(15deg); }
+}
+
+#unlock-text {
+    margin-top: 30px;
+    color: #fff;
+    letter-spacing: 5px;
+    opacity: 0;
+}
+#unlock-text.show {
+    animation: fadeIn 1s ease forwards 1s;
+}
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
