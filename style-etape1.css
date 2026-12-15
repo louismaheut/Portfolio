@@ -1,9 +1,11 @@
 /* =========================
    L'AVION QUI BALAYE ET EMMÈNE LA PAGE (WIPE OUT)
+   La taille de l'avion s'adapte à l'écran grâce à --plane-w
 ========================= */
 #plane-wipe-wrapper {
+    --plane-w: clamp(320px, 60vw, 900px);
     position: fixed; top: 0; left: 100vw;
-    width: 200vw; height: 100vh;
+    width: 200vw; height: 100vh; height: 100dvh;
     z-index: 9999; pointer-events: none; display: none;
 }
 #plane-wipe-wrapper.fly-anim {
@@ -12,68 +14,76 @@
 #wipe-black-curtain {
     position: absolute; top: 0; left: 0;
     width: 100%; height: 100%;
-    background: linear-gradient(to right, transparent 0px, rgba(0,0,0,0.8) 300px, #000 600px, #000 100%);
+    background: linear-gradient(to right, transparent 0px, rgba(0,0,0,0.8) calc(var(--plane-w) * 0.33), #000 calc(var(--plane-w) * 0.67), #000 100%);
 }
 #wipe-plane {
-    position: absolute; top: 30%; left: -400px; width: 900px;
+    position: absolute; top: 30%;
+    left: calc(var(--plane-w) * -0.45);
+    width: var(--plane-w); height: auto;
 }
 @keyframes wipeSlide {
-    0% { transform: translateX(900px); }
+    0% { transform: translateX(var(--plane-w)); }
     100% { transform: translateX(-150vw); }
 }
-
+ 
 /* =========================
    ÉCRAN NOIR D'OUVERTURE
 ========================= */
 #black-fade-in {
-    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
     background: #000; z-index: 9000; pointer-events: none;
     animation: fadeOutBlack 2s ease-in-out forwards;
 }
 @keyframes fadeOutBlack {
     0% { opacity: 1; } 40% { opacity: 1; } 100% { opacity: 0; visibility: hidden; }
 }
-
+ 
 /* =========================
    RESET ET FOND
 ========================= */
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
 body { background-color: #000; overflow: hidden; }
-
-/* Conteneur principal - Plus de ::before, le fond est géré par JS ! */
-#room-portugal { 
-    width: 100vw; height: 100vh; position: relative; 
-    overflow: hidden; background-color: #0d2b45; 
+ 
+/* Conteneur principal - le fond est géré par JS ! */
+/* 100dvh = hauteur réelle visible sur téléphone (sans la barre d'adresse) */
+#room-portugal {
+    width: 100%; height: 100vh; height: 100dvh; position: relative;
+    overflow: hidden; background-color: #0d2b45;
 }
-
+ 
 /* =========================
    INVENTAIRE ET OBJETS
 ========================= */
 #inventory-bar {
-    position: absolute; bottom: 0; left: 0; width: 100%; height: 120px;
+    position: absolute; bottom: 0; left: 0; width: 100%; height: clamp(50px, 14vh, 120px);
     background: rgba(0, 0, 0, 0.6); border-top: 2px solid #1a5b8c; z-index: 10; box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
 }
 #inventory-text {
-    position: absolute; top: -40px; left: 20px;
-    color: white; font-size: 20px; font-weight: bold; letter-spacing: 2px; text-shadow: 2px 2px 5px black;
+    position: absolute; top: -2em; left: clamp(10px, 2vw, 20px);
+    color: white; font-size: clamp(13px, 2vw, 20px); font-weight: bold; letter-spacing: 0.1em; text-shadow: 2px 2px 5px black;
 }
-#counter { color: #FF9900; font-size: 24px; }
-
+#counter { color: #FF9900; font-size: 1.2em; }
+ 
 .objet {
-    position: absolute; cursor: pointer; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s ease; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); z-index: 15;
+    position: absolute; height: auto; cursor: pointer; transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s ease; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); z-index: 15;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
-.objet:hover { transform: scale(1.1) rotate(-3deg); filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8)) brightness(1.2); }
+/* L'effet de survol ne s'applique que sur les appareils avec souris */
+@media (hover: hover) {
+    .objet:hover { transform: scale(1.1) rotate(-3deg); filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8)) brightness(1.2); }
+}
 .objet.found { filter: sepia(0.5) hue-rotate(-20deg) saturate(2) brightness(1.1) drop-shadow(0 0 15px gold) !important; pointer-events: none; z-index: 50 !important; }
-
-/* Positions des objets (à ajuster selon votre envie) */
-#deco-badge    { top: 20%; left: 15%; width: 150px; } 
-#deco-bracelet { top: 70%; left: 80%; width: 120px; }
-#deco-affiche  { top: 10%; left: 60%; width: 150px; }
-#deco-panneau  { top: 60%; left: 10%; width: 200px; }
-#item-camera   { top: 50%; left: 30%; width: 140px; }
-#item-carnet   { top: 60%; left: 45%; width: 160px; }
-#item-clap     { top: 30%; left: 75%; width: 130px; }
-
+ 
+/* Positions (en %) et tailles des objets
+   clamp(minimum, taille selon l'écran, maximum d'origine) */
+#deco-badge    { top: 20%; left: 15%; width: clamp(70px, 10vw, 150px); }
+#deco-bracelet { top: 70%; left: 80%; width: clamp(55px, 8vw, 120px); }
+#deco-affiche  { top: 10%; left: 60%; width: clamp(70px, 10vw, 150px); }
+#deco-panneau  { top: 60%; left: 10%; width: clamp(90px, 14vw, 200px); }
+#item-camera   { top: 50%; left: 30%; width: clamp(70px, 10vw, 140px); }
+#item-carnet   { top: 60%; left: 45%; width: clamp(80px, 11vw, 160px); }
+#item-clap     { top: 30%; left: 75%; width: clamp(65px, 9vw, 130px); }
+ 
 /* =========================
    MODALES (Pop-ups)
 ========================= */
@@ -83,15 +93,16 @@ body { background-color: #000; overflow: hidden; }
 }
 .modal.active { opacity: 1; visibility: visible; }
 .modal-content {
-    background: #fff; color: #333; width: 600px; max-width: 90%; padding: 30px; border-radius: 10px; position: relative; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 5px solid #1a5b8c; 
+    background: #fff; color: #333; width: 600px; max-width: 90%; padding: clamp(18px, 4vw, 30px); border-radius: 10px; position: relative; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 5px solid #1a5b8c;
+    max-height: 90vh; max-height: 90dvh; overflow-y: auto;
 }
-.modal-content h2 { color: #1a5b8c; font-size: 24px; margin-bottom: 5px; }
-.close-btn { position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 28px; cursor: pointer; color: #333; }
+.modal-content h2 { color: #1a5b8c; font-size: clamp(18px, 4.5vw, 24px); margin-bottom: 5px; }
+.close-btn { position: absolute; top: 5px; right: 10px; padding: 5px 10px; background: none; border: none; font-size: 28px; cursor: pointer; color: #333; }
 .modal-content p { font-size: 16px; line-height: 1.5; margin-top: 15px; color: #444; }
 .modal-content strong { color: #1a5b8c; }
 .modal-media { width: 100%; margin-top: 15px; border-radius: 5px; overflow: hidden; }
 .modal-media img, .modal-media video { width: 100%; display: block; }
-
+ 
 /* =========================
    ÉCRAN DE SUCCÈS FINALE
 ========================= */
@@ -100,12 +111,13 @@ body { background-color: #000; overflow: hidden; }
     display: flex; justify-content: center; align-items: center; z-index: 200; opacity: 0; visibility: hidden; transition: 1s ease;
 }
 #success-screen.active { opacity: 1; visibility: visible; }
-.passport-page { text-align: center; z-index: 201; }
-
-#stamp { width: 300px; opacity: 0; transform: scale(3); }
+.passport-page { text-align: center; z-index: 201; padding: 0 5vw; max-width: 100%; }
+ 
+#stamp { width: min(300px, 60vw, 40vh); height: auto; opacity: 0; transform: scale(3); }
 #stamp.stamp-anim { animation: hitStamp 0.5s ease forwards; }
 @keyframes hitStamp { 0% { opacity: 0; transform: scale(3); } 50% { opacity: 1; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1) rotate(-10deg); } }
-
-#unlock-text { color: #27ae60; margin-top: 30px; letter-spacing: 5px; opacity: 0; }
+ 
+#unlock-text { color: #27ae60; margin-top: 30px; font-size: clamp(1.1rem, 4.5vw, 2rem); letter-spacing: clamp(1px, 0.8vw, 5px); opacity: 0; }
 #unlock-text.show { animation: fadeIn 1s ease forwards 1s; }
 @keyframes fadeIn { to { opacity: 1; } }
+ 
