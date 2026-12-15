@@ -1,0 +1,10 @@
+/* Contrôle des bagages : complète style.css */
+.airport{padding-top:180px;min-height:860px}
+.airport .airport-sign{margin-bottom:16px}
+#ecran{position:relative;width:min(380px,90vw);height:170px;margin:0 auto 45px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;background:#031b2a;border:10px solid #333;border-radius:10px;box-shadow:inset 0 0 40px #62e6ff55;color:#62e6ff;font-family:monospace;letter-spacing:2px;overflow:hidden}
+#ecran.scan::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:#62e6ff;box-shadow:0 0 20px 6px #62e6ff;animation:balayage 1s linear infinite alternate}
+@keyframes balayage{from{left:0}to{left:calc(100% - 4px)}}
+.objets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;border:2px solid;border-radius:16px}
+.objets span{padding:4px 8px;border:1px dashed;border-radius:20px}
+#ecran.ok{color:#4dff9a;box-shadow:inset 0 0 40px #4dff9a66}
+#scanner{position:absolute;z-index:6;left:50%;translate:-50%;top:-30px;width:min(320px,70vw);height:170px;padding-top:12px;background:linear-gradient(#666 0 45px,transparent 0),repeating-linear-gradient(90deg,#111 0 26px,#2b2b2b 26px 29px);border:3px solid #777;border-radius:25px 25px 4px 4px;letter-spacing:4px}

@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étape 5 — Dans les coulisses de l’événement</title>
+<link rel="stylesheet" href="style-etape5.css">
+</head>
+<body>
+<main class="scene" id="scene">
+  <div class="stage" id="stage">
+ 
+    <!-- PARTIE 1 : la table avec les 4 objets -->
+    <section class="layer" id="table">
+      <div class="room"></div>
+      <div class="bulb"></div>
+      <div class="tabletop"></div>
+ 
+      <button class="item poster" data-k="poster" aria-label="Affiche d’événement">
+        <span class="poster-art"><b>MUSIC<br>FEST</b><u>LIVE<br>ON STAGE</u><small>★ ★ ★ USA 2026</small></span>
+        <span class="label">Affiche</span>
+      </button>
+ 
+      <button class="item phone" data-k="phone" aria-label="Smartphone">
+        <span class="ph-body"><span class="ph-screen"><i class="ph-bar"></i><i class="ph-img"></i><i class="ph-l"></i><i class="ph-l s"></i><i class="ph-like">♥ 128</i></span></span>
+        <span class="label">Smartphone</span>
+      </button>
+ 
+      <button class="item badge" data-k="badge" aria-label="Badge d’accréditation">
+        <i class="loop"></i>
+        <span class="card"><i class="hole"></i><b>ALL<br>ACCESS</b><u>BACKSTAGE PASS</u><em class="photo"></em><small>STAFF · ALL AREAS</small></span>
+        <span class="label">Badge</span>
+      </button>
+ 
+      <button class="item monitor" data-k="ecran" aria-label="Écran de montage">
+        <span class="tv"><i class="tv-prev"></i><i class="trk t1"></i><i class="trk t2"></i><i class="trk t3"></i><i class="head"></i></span>
+        <i class="neck"></i><i class="base"></i>
+        <span class="label">Écran de montage</span>
+      </button>
+    </section>
+ 
+    <!-- PARTIE 2 : les coulisses (apparaissent quand tout est découvert) -->
+    <section class="layer" id="backstage">
+      <div class="wall"></div>
+      <div class="floor"></div>
+      <div class="truss"></div>
+      <div class="bunting"></div>
+      <div id="lamps"></div>
+      <div class="dim"></div>
+      <img class="cam" src="images/camera-etape5.png" alt="Caméra sur trépied">
+      <div class="mic"><i></i></div>
+      <div class="barrier"></div>
+      <div class="deck"></div>
+      <div class="skirt"></div>
+      <div class="screen giant"></div>
+      <div class="sign s1"><b>STAGE</b><i>➜</i></div>
+      <div class="sign s2"><b>ARTIST ENTRANCE</b><i>⬅</i></div>
+    </section>
+  </div>
+ 
+  <div class="vignette"></div>
+ 
+  <div class="intro" id="intro">
+    <p>L’ouverture approche…</p>
+    <p>Mais avant l’arrivée du public, tout doit être prêt.</p>
+    <p class="hint">Touche chaque objet de la table pour le découvrir.</p>
+  </div>
+ 
+  <div class="blackout" id="blackout"></div>
+  <div class="stamp" id="stamp"><div class="stamp-css"><small>ÉTAPE</small><strong>5</strong><span>USA</span></div></div>
+  <div class="plane" id="plane" aria-hidden="true"></div>
+</main>
+ 
+<dialog class="modal" id="modal" aria-labelledby="m-title">
+  <button class="x" id="m-close" aria-label="Fermer">✕</button>
+  <p class="kicker" id="m-sub"></p>
+  <h2 id="m-title"></h2>
+  <p id="m-text"></p>
+  <ul id="m-list"></ul>
+  <button class="ok" id="m-ok">Compris</button>
+</dialog>
+ 
+<div class="rotate-hint" id="rotate">Tourne ton appareil en mode paysage pour mieux voir la scène.<button id="rotate-ok">Continuer</button></div>
+ 
+<script src="script-etape5.js"></script>
+</body>
+</html>
+ 

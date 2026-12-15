@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations — Louis Maheut</title>
+    <!-- Fichier CSS spécifique à la carte -->
+    <link rel="stylesheet" href="style-map.css">
+</head>
+<body>
+
+    <main class="map-container">
+        
+        <!-- Le texte qui apparaît après quelques secondes -->
+        <div class="instruction-text">
+            Choisissez votre première destination...
+        </div>
+
+        <!-- =========================
+             DESTINATIONS DISPONIBLES (Redirigent vers etape1.html)
+        ========================= -->
+        
+        <!-- Pays avec de l'espace (Étiquette centrée en dessous par défaut) -->
+        <div class="destination available" id="dest-france" data-url="etape1.html" >
+            <div class="dot"></div>
+            <div class="label">FRANCE</div>
+        </div>
+
+        <div class="destination available" id="dest-espagne" data-url="etape1.html">
+            <div class="dot"></div>
+            <div class="label">ESPAGNE</div>
+        </div>
+
+        <div class="destination available line-bl" id="dest-portugal" data-url="etape1.html">
+            <div class="dot"></div>
+            <div class="label">PORTUGAL</div>
+        </div>
+
+        <div class="destination available" id="dest-turquie" data-url="etape1.html">
+            <div class="dot"></div>
+            <div class="label">TURQUIE</div>
+        </div>
+
+        <div class="destination available" id="dest-senegal" data-url="etape1.html">
+            <div class="dot"></div>
+            <div class="label">SÉNÉGAL</div>
+        </div>
+
+        <div class="destination available" id="dest-maroc" data-url="etape1.html">
+            <div class="dot"></div>
+            <div class="label">MAROC</div>
+        </div>
+
+        <div class="destination available" id="dest-tunisie" data-url="etape1.html">
+            <div class="dot"></div>
+            <div class="label">TUNISIE</div>
+        </div>
+
+        <!-- Pays proches : Étiquettes décalées avec traits -->
+        <div class="destination available line-tl" id="dest-angleterre" data-url="etape1.html">
+            <div class="dot"></div>
+            <div class="label">ANGLETERRE</div>
+        </div>
+
+        <div class="destination available line-tr" id="dest-paysbas" data-url="etape1.html">
+            <div class="dot"></div>
+            <div class="label">PAYS-BAS</div>
+        </div>
+
+
+        <div class="destination available" id="dest-usa" data-url="etape1.html">
+            <div class="dot"></div>
+            <div class="label">ÉTATS-UNIS</div>
+        </div>
+
+        <!-- =========================
+             DESTINATIONS VERROUILLÉES (Celles de la fin du voyage)
+        ========================= -->
+        
+        <div class="destination locked" id="dest-kenya">
+            <div class="dot">🔒</div>
+            <div class="label">KENYA</div>
+        </div>
+
+        <div class="destination locked" id="dest-afriquesud">
+            <div class="dot">🔒</div>
+            <div class="label">AFRIQUE DU SUD</div>
+        </div>
+
+        <div class="destination locked" id="dest-australie">
+            <div class="dot">🔒</div>
+            <div class="label">AUSTRALIE</div>
+        </div>
+
+        <div class="destination locked" id="dest-mexique">
+            <div class="dot">🔒</div>
+            <div class="label">MEXIQUE</div>
+        </div>
+        <div class="destination locked" id="dest-italie">
+            <div class="dot">🔒</div>
+            <div class="label">ITALIE</div>
+        </div>
+
+    </main>
+
+    <script src="script-map.js"></script>
+
+    <!-- ÉCRAN DE TRANSITION VIDÉO (Hublot de l'avion) -->
+    <div id="intro-transition" style="display: none; opacity: 0; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 1000; transition: opacity 0.5s ease; justify-content: center; align-items: center;">
+        <video id="video-transition" src="video/transition1.mp4" playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+    </div>    
+</body>
+</html>

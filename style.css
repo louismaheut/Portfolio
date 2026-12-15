@@ -1,0 +1,267 @@
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+   INTRODUCTION (IMAGE FOND)
+========================= */
+.intro {
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    background-image: url("images/airport.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: visible;
+}
+
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.20);
+}
+
+/* =========================
+   PANNEAU AÉROPORT
+========================= */
+.intro-content {
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    width: 500px;
+    padding: 30px 35px;
+    background: #151515;
+    border: 3px solid #555;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.05);
+    opacity: 0;
+    animation: apparition 2s ease forwards;
+    animation-delay: 1s;
+    z-index: 10;
+    font-family: monospace;
+    color: #f2f2f2;
+}
+
+.intro-content::before, .intro-content::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 100px;
+    background: #555;
+    top: -100px;
+}
+
+.intro-content::before { left: 18%; }
+.intro-content::after { right: 18%; }
+
+.board-title { font-size: 16px; letter-spacing: 3px; margin-bottom: 15px; }
+.board-name { font-size: 42px; letter-spacing: 4px; margin-bottom: 30px; }
+.board-status-label { font-size: 14px; letter-spacing: 3px; margin-bottom: 8px; }
+.board-status { font-size: 25px; letter-spacing: 3px; }
+
+/* =========================
+   IMAGES À LA JONCTION (TAMPONS XXL)
+========================= */
+.image-strip {
+    position: absolute;
+    bottom: -150px !important;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: -60px !important; 
+    z-index: 20;
+    padding: 0 20px;
+    overflow: visible; 
+}
+
+.image-strip img {
+    width: 650px !important; 
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    display: block;
+    object-fit: contain;
+    margin: 0 -40px !important; 
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7));
+    transform: rotate(0deg); 
+    transition: transform 0.3s ease;
+}
+
+.image-strip img:nth-child(even) {
+    transform: rotate(-4deg) scale(1.05);
+    margin-top: 10px !important;
+    z-index: 22; 
+}
+
+.image-strip img:nth-child(odd) {
+    transform: rotate(5deg) scale(0.98);
+    margin-top: -10px !important;
+    z-index: 21; 
+}
+
+.image-strip img:hover {
+    transform: scale(1.15) rotate(0deg) !important;
+    z-index: 30 !important; 
+    cursor: pointer;
+}
+
+/* =========================
+   ZONE AÉROPORT & TAPIS
+========================= */
+.airport {
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    overflow: hidden;
+    background: #151515;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100px;
+}
+
+.airport-content { width: 100%; text-align: center; }
+
+.airport-sign {
+    display: inline-block;
+    border: 1px solid #777;
+    padding: 12px 25px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 100px;
+}
+
+.conveyor {
+    position: relative;
+    width: 100%;
+    height: 180px;
+}
+
+.belt {
+    position: absolute;
+    width: 100%;
+    height: 90px;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: repeating-linear-gradient(90deg, #252525, #252525 30px, #1e1e1e 30px, #1e1e1e 60px);
+    border-top: 4px solid #444;
+    border-bottom: 4px solid #444;
+    animation: beltScroll 1s linear infinite;
+}
+
+/* =========================
+   IMAGE VALISE (TAILLES CONSERVÉES)
+========================= */
+.suitcase {
+    position: absolute;
+    left: -300px; 
+    top: 50%;
+    transform: translateY(-80%); 
+    z-index: 5;
+    display: flex; 
+    gap: 15px; 
+}
+
+.suitcase.animate {
+    animation: suitcaseMove 6s linear forwards; 
+}
+
+/* On garde bien 100px ici ! */
+.suitcase img {
+    width: 100px; 
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+}
+
+/* =========================
+   BOUTON
+========================= */
+#startButton {
+    margin-top: 80px;
+    padding: 18px 35px;
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    font-size: 13px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+#startButton.visible { opacity: 1; pointer-events: auto; }
+#startButton:hover { background: white; color: black; }
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes beltScroll {
+    from { background-position: 0 0; }
+    to { background-position: -60px 0; }
+}
+
+@keyframes suitcaseMove {
+    from { left: -300px; }
+    to { left: calc(100% + 300px); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+    .intro-content { top: 30px; left: 25px; width: calc(100% - 50px); padding: 25px; }
+    .board-name { font-size: 28px; }
+    .board-status { font-size: 18px; }
+
+    .image-strip {
+        bottom: -60px;
+        gap: -25px !important;
+    }
+    .image-strip img {
+        width: 220px !important; 
+        margin: 0 -20px !important;
+    }
+
+    .suitcase {
+        left: -200px;
+    }
+    
+    .suitcase img { 
+        width: 70px; 
+    }
+    
+    @keyframes suitcaseMove {
+        from { left: -200px; }
+        to { left: calc(100% + 200px); }
+    }
+    
+    .suitcase.animate { animation-duration: 5s; }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Louis Maheut</title>
+    <link rel="stylesheet" href="style-etape4.css?v=1">
+</head>
+ 
+<body>
+ 
+    <!-- AVION GÉANT + FONDU NOIR (sortie de l'étape 4) -->
+    <div id="plane-wipe-wrapper">
+        <div id="wipe-black-curtain"></div>
+        <img src="images/avion.png" id="wipe-plane" alt="Avion">
+    </div>
+ 
+    <!-- RIDEAU NOIR QUI SE RETIRE (entrée dans l'étape 4) -->
+    <div id="curtain-wipe-in"></div>
+ 
+    <audio id="stamp-sound" src="sons/tampon.mp3" preload="auto"></audio>
+ 
+    <main id="workshop">
+        <div id="workshop-wall"></div>
+        <div id="workshop-floor"></div>
+ 
+        <!-- ========== INDICES VISUELS (SVG intégrés : remplace-les par tes images si tu veux) ========== -->
+ 
+        <!-- Téléphone avec des réseaux sociaux -->
+        <div class="clue" id="clue-phone" role="img" aria-label="Un téléphone avec des réseaux sociaux">
+            <svg viewBox="0 0 100 190" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="96" height="186" rx="16" fill="#1d1d20"/>
+                <rect x="8" y="12" width="84" height="166" rx="10" fill="#f4f4f6"/>
+                <rect x="36" y="5" width="28" height="4" rx="2" fill="#444"/>
+                <rect x="14" y="26" width="22" height="22" rx="6" fill="#d62976"/>
+                <rect x="40" y="26" width="22" height="22" rx="6" fill="#1877f2"/>
+                <rect x="66" y="26" width="22" height="22" rx="6" fill="#25d366"/>
+                <rect x="14" y="54" width="22" height="22" rx="6" fill="#111"/>
+                <rect x="40" y="54" width="22" height="22" rx="6" fill="#ff0000"/>
+                <rect x="66" y="54" width="22" height="22" rx="6" fill="#1da1f2"/>
+                <rect x="14" y="82" width="22" height="22" rx="6" fill="#fffc00"/>
+                <rect x="40" y="82" width="22" height="22" rx="6" fill="#0a66c2"/>
+                <rect x="66" y="82" width="22" height="22" rx="6" fill="#f39c12"/>
+                <rect x="12" y="114" width="76" height="24" rx="8" fill="#fff" stroke="#ddd"/>
+                <circle cx="25" cy="126" r="7" fill="#e74c3c"/>
+                <rect x="37" y="120" width="44" height="4" rx="2" fill="#bbb"/>
+                <rect x="37" y="128" width="28" height="4" rx="2" fill="#ddd"/>
+                <rect x="12" y="144" width="76" height="24" rx="8" fill="#fff" stroke="#ddd"/>
+                <circle cx="25" cy="156" r="7" fill="#3498db"/>
+                <rect x="37" y="150" width="40" height="4" rx="2" fill="#bbb"/>
+                <rect x="37" y="158" width="24" height="4" rx="2" fill="#ddd"/>
+                <circle cx="92" cy="14" r="10" fill="#e74c3c"/>
+                <text x="92" y="18" font-size="11" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">12</text>
+            </svg>
+        </div>
+ 
+        <!-- Affiche -->
+        <div class="clue" id="clue-poster" role="img" aria-label="Une affiche">
+            <svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="170" fill="#f0c53a"/>
+                <rect x="8" y="8" width="104" height="154" fill="none" stroke="#1d1d20" stroke-width="3"/>
+                <circle cx="62" cy="62" r="40" fill="#e74c3c"/>
+                <path d="M34 54 H48 L82 36 V88 L48 70 H34 Z" fill="#fff"/>
+                <rect x="40" y="70" width="8" height="18" fill="#fff"/>
+                <path d="M90 48 Q100 62 90 76" fill="none" stroke="#1d1d20" stroke-width="3" stroke-linecap="round"/>
+                <path d="M98 40 Q114 62 98 84" fill="none" stroke="#1d1d20" stroke-width="3" stroke-linecap="round"/>
+                <text x="60" y="118" font-size="20" font-weight="900" text-anchor="middle" fill="#1d1d20" font-family="Arial Black,Arial,sans-serif">GRAND</text>
+                <text x="60" y="136" font-size="13" font-weight="900" text-anchor="middle" fill="#1d1d20" font-family="Arial Black,Arial,sans-serif">ÉVÉNEMENT</text>
+                <text x="60" y="152" font-size="6.5" text-anchor="middle" fill="#1d1d20" font-family="Arial,sans-serif">Samedi à 20h · Entrée libre</text>
+                <rect x="38" y="-5" width="44" height="14" fill="#f4efe0" opacity=".8"/>
+            </svg>
+        </div>
+ 
+        <!-- Écran avec une publication -->
+        <div class="clue" id="clue-screen" role="img" aria-label="Un écran avec une publication">
+            <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="192" height="116" rx="8" fill="#232326"/>
+                <rect x="12" y="12" width="176" height="100" rx="3" fill="#fafafa"/>
+                <circle cx="28" cy="28" r="9" fill="#3498db"/>
+                <rect x="42" y="22" width="54" height="6" rx="3" fill="#333"/>
+                <rect x="42" y="32" width="34" height="4" rx="2" fill="#aaa"/>
+                <rect x="20" y="46" width="160" height="42" rx="4" fill="#f39c12"/>
+                <circle cx="150" cy="60" r="9" fill="#fff" opacity=".8"/>
+                <path d="M20 88 L60 56 L90 78 L116 62 L180 88 Z" fill="#c0392b"/>
+                <path d="M26 104 c-6-5 -9-9 -5-12 c3-2 5 0 5 2 c0-2 2-4 5-2 c4 3 1 7-5 12z" fill="#e74c3c"/>
+                <text x="38" y="103" font-size="9" fill="#666" font-family="Arial,sans-serif">1,2k</text>
+                <rect x="78" y="94" width="14" height="10" rx="3" fill="#bbb"/>
+                <text x="98" y="103" font-size="9" fill="#666" font-family="Arial,sans-serif">86</text>
+                <rect x="88" y="120" width="24" height="22" fill="#444"/>
+                <rect x="64" y="140" width="72" height="10" rx="3" fill="#333"/>
+            </svg>
+        </div>
+ 
+        <!-- Bulle de dialogue -->
+        <div class="clue" id="clue-bubble" role="img" aria-label="Une bulle de dialogue">
+            <svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6 H120 Q134 6 134 20 V60 Q134 74 120 74 H70 L40 102 L46 74 H20 Q6 74 6 60 V20 Q6 6 20 6Z" fill="#fff" stroke="#1d1d20" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="44" cy="40" r="6" fill="#1d1d20"/>
+                <circle cx="70" cy="40" r="6" fill="#1d1d20"/>
+                <circle cx="96" cy="40" r="6" fill="#1d1d20"/>
+            </svg>
+        </div>
+ 
+        <!-- Texte avec des mots partiellement effacés -->
+        <div class="clue paper" id="clue-text" role="img" aria-label="Un texte avec des mots partiellement effacés">
+            <p>Un ém<span class="e">et</span>teur envoie un mess<span class="e">ag</span>e à un réc<span class="e">ep</span>teur.</p>
+        </div>
+ 
+        <!-- Appareil photo -->
+        <div class="clue" id="clue-photo" role="img" aria-label="Un appareil photo">
+            <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 30 L58 12 H102 L110 30 Z" fill="#2a2a2d"/>
+                <rect x="6" y="28" width="148" height="86" rx="12" fill="#2a2a2d"/>
+                <rect x="6" y="50" width="148" height="44" fill="#3d3d42"/>
+                <rect x="18" y="14" width="22" height="14" rx="3" fill="#c9c9cc"/>
+                <rect x="118" y="14" width="20" height="10" rx="3" fill="#c0392b"/>
+                <circle cx="80" cy="72" r="36" fill="#1a1a1c" stroke="#8e8e93" stroke-width="5"/>
+                <circle cx="80" cy="72" r="26" fill="#223a5c"/>
+                <circle cx="80" cy="72" r="14" fill="#0e1a2b"/>
+                <circle cx="72" cy="64" r="5" fill="#fff" opacity=".6"/>
+                <circle cx="134" cy="42" r="5" fill="#e74c3c"/>
+            </svg>
+        </div>
+ 
+        <!-- Planning -->
+        <div class="clue" id="clue-planning" role="img" aria-label="Un planning">
+            <svg viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="158" height="108" rx="4" fill="#f6f1e4"/>
+                <rect x="6" y="6" width="158" height="22" rx="4" fill="#c0392b"/>
+                <text x="85" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">PLANNING</text>
+                <g font-size="9" font-weight="700" text-anchor="middle" fill="#444" font-family="Arial,sans-serif">
+                    <text x="27" y="40">L</text><text x="58" y="40">M</text><text x="86" y="40">M</text><text x="114" y="40">J</text><text x="144" y="40">V</text>
+                </g>
+                <g stroke="#cfc8b4" stroke-width="1">
+                    <line x1="44" y1="30" x2="44" y2="110"/><line x1="72" y1="30" x2="72" y2="110"/><line x1="100" y1="30" x2="100" y2="110"/><line x1="128" y1="30" x2="128" y2="110"/>
+                    <line x1="10" y1="45" x2="160" y2="45"/><line x1="10" y1="68" x2="160" y2="68"/><line x1="10" y1="90" x2="160" y2="90"/>
+                </g>
+                <rect x="12" y="49" width="30" height="15" rx="2" fill="#3498db"/>
+                <rect x="46" y="49" width="24" height="15" rx="2" fill="#f1c40f"/>
+                <rect x="102" y="49" width="24" height="15" rx="2" fill="#2ecc71"/>
+                <rect x="74" y="72" width="24" height="14" rx="2" fill="#e67e22"/>
+                <rect x="12" y="72" width="30" height="14" rx="2" fill="#9b59b6"/>
+                <rect x="130" y="72" width="28" height="14" rx="2" fill="#3498db"/>
+                <rect x="46" y="94" width="52" height="13" rx="2" fill="#e74c3c"/>
+                <rect x="102" y="94" width="24" height="13" rx="2" fill="#2ecc71"/>
+                <circle cx="85" cy="6" r="4" fill="#222"/>
+            </svg>
+        </div>
+ 
+        <!-- Caméra -->
+        <div class="clue" id="clue-video" role="img" aria-label="Une caméra">
+            <svg viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg">
+                <path d="M84 96 L58 118 M84 96 L112 118" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="62" cy="24" r="17" fill="#3a3a3f" stroke="#999" stroke-width="3"/>
+                <circle cx="104" cy="24" r="17" fill="#3a3a3f" stroke="#999" stroke-width="3"/>
+                <circle cx="62" cy="24" r="5" fill="#999"/>
+                <circle cx="104" cy="24" r="5" fill="#999"/>
+                <rect x="36" y="42" width="96" height="54" rx="8" fill="#2b2b2e"/>
+                <polygon points="36,52 12,44 12,92 36,86" fill="#1a1a1c"/>
+                <ellipse cx="12" cy="68" rx="6" ry="24" fill="#223a5c" stroke="#999" stroke-width="2"/>
+                <rect x="132" y="56" width="26" height="22" rx="4" fill="#3b3b40"/>
+                <circle cx="118" cy="54" r="4" fill="#e74c3c"/>
+            </svg>
+        </div>
+ 
+        <!-- ========== PHRASES / INDICES ÉCRITS ========== -->
+        <p class="note" id="note-1">Ce que l'on fait chaque fois que l'on partage une idée.</p>
+        <p class="note" id="note-2">Elle relie une marque à son public.</p>
+        <p class="note" id="note-3">C'est à la fois un art, un service, une branche d'entreprise et le fait de faire passer un message.</p>
+ 
+        <!-- ========== LE JEU ========== -->
+        <section id="game-box" aria-labelledby="game-title">
+            <h2 id="game-title">Trouver le mot caché</h2>
+            <div class="slots-wrap">
+                <div id="word-slots" aria-hidden="true"></div>
+                <input id="answer" type="text" maxlength="13" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Mot caché en 13 lettres">
+            </div>
+            <p id="feedback" aria-live="polite">Cherchez les indices autour de vous, puis écrivez le mot.</p>
+        </section>
+ 
+        <!-- FIN DE L'ÉTAPE 4 : le 4ᵉ tampon -->
+        <div id="success-screen">
+            <div id="stamp-box">
+                <div id="stamp">
+                    <!-- Mets ton 4ᵉ tampon ici : images/tampon-4.png (sinon un tampon de secours s'affiche) -->
+                    <img src="images/tampon-usa.png" alt="Tampon validé" onerror="this.remove()">
+                    <span class="stamp-fallback">Étape 4<br>validée</span>
+                </div>
+            </div>
+            <h1 id="unlock-text">NOUVEAU TAMPON OBTENU</h1>
+        </div>
+    </main>
+ 
+    <script src="script-etape4.js?v=1"></script>
+</body>
+</html>

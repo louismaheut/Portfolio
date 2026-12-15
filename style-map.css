@@ -1,0 +1,169 @@
+/* =========================================
+   STYLE GLOBAL DE LA CARTE (style-map.css)
+========================================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000; /* Le fond reste noir, mais ne sera pas visible car l'image remplit l'écran */
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden; /* Cache ce qui déborde de l'écran (le surplus d'image) */
+}
+
+/* Le conteneur qui agrandit l'image pour remplir l'écran */
+.map-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* Utilisation des dimensions exactes de votre image (5658 x 4000) */
+    aspect-ratio: 5658 / 4000;
+    
+    /* Technique pour simuler un "cover" : 
+       Prend au minimum 100% de la largeur et 100% de la hauteur de l'écran */
+    width: 100vw;
+    height: auto;
+    min-height: 100vh;
+    min-width: calc(100vh * (5658 / 4000));
+    
+    background: url('images/map-monde.png') no-repeat center center;
+    background-size: 100% 100%;
+}
+
+/* Texte d'instruction animé - Fixé par rapport à l'écran */
+.instruction-text {
+    position: fixed; 
+    bottom: 8vh; 
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #000; /* Mis en noir car le fond de votre image (l'océan) est blanc */
+    opacity: 0;
+    animation: fadeIn 2s forwards 1s;
+    pointer-events: none; /* Empêche le texte de bloquer les clics */
+    z-index: 100;
+    text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.8); /* Petit contour pour être bien lisible */
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* =========================================
+   STYLE DES DESTINATIONS
+========================================= */
+
+.destination {
+    position: absolute;
+    transform: translate(-50%, -50%); /* Centre le point parfaitement */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+.label {
+    margin-top: 5px;
+    font-size: 11px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 3px 6px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* -- PAYS DISPONIBLES -- */
+.available {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.available .dot {
+    width: 12px;
+    height: 12px;
+    background-color: #FF9900;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #FF9900;
+    transition: all 0.2s ease;
+}
+
+.available:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+}
+.available:hover .dot {
+    background-color: #FFF;
+    box-shadow: 0 0 15px #FFF;
+}
+
+/* -- PAYS VERROUILLÉS -- */
+.locked {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.locked .dot {
+    font-size: 14px;
+    background: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   LIGNES POUR LES PAYS PROCHES (Anti-chevauchement)
+========================================= */
+
+.line-tr::before, .line-tl::before, .line-br::before, .line-bl::before {
+    content: '';
+    position: absolute;
+    top: 6px; /* Centre approximatif du point de 12px */
+    left: 6px;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.5); /* Ligne sombre car fond clair */
+    transform-origin: 0 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ↗ HAUT DROITE */
+.line-tr .label { position: absolute; bottom: 15px; left: 20px; margin: 0; }
+.line-tr::before { width: 30px; transform: rotate(-45deg); }
+
+/* ↖ HAUT GAUCHE */
+.line-tl .label { position: absolute; bottom: 15px; right: 20px; margin: 0; }
+.line-tl::before { width: 30px; transform: rotate(-135deg); }
+
+/* ↘ BAS DROITE */
+.line-br .label { position: absolute; top: 15px; left: 20px; margin: 0; }
+.line-br::before { width: 30px; transform: rotate(45deg); }
+
+/* ↙ BAS GAUCHE */
+.line-bl .label { position: absolute; top: 15px; right: 20px; margin: 0; }
+.line-bl::before { width: 30px; transform: rotate(135deg); }
+
+/* =========================================
+   POSITIONS DES PAYS
+========================================= */
+
+/* Disponibles */
+#dest-france    { top: 44%; left: 48%; }
+#dest-espagne   { top: 47%; left: 46%; }
+#dest-portugal  { top: 45.5%; left: 45%; }
+#dest-turquie   { top: 47%; left: 56%; }
+#dest-senegal   { top: 56.5%; left: 43.5%; }
+#dest-maroc     { top: 50.5%; left: 45%; }
+#dest-tunisie   { top: 49.5%; left: 49.5%; }
+#dest-angleterre{ top: 40%; left: 46.5%; }
+#dest-paysbas   { top: 40%; left: 48.5%; }
+#dest-belgique  { top: 41%; left: 48.5%; }
+#dest-usa       { top: 46%; left: 21%; }
+
+/* Verrouillés */
+#dest-kenya       { top: 62%; left: 57%; }
+#dest-afriquesud  { top: 74%; left: 53%; }
+#dest-australie   { top: 70%; left: 82%; }
+#dest-mexique     { top: 54%; left: 21%; }
+#dest-italie     { top: 45.5%; left: 50.5%; }

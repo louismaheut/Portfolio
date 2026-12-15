@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embarquement — Louis Maheut</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-map.css">
+<link rel="stylesheet" href="style-etape6.css">
+</head>
+<body>
+ 
+<main id="monde">
+  <div class="map-container">
+    <svg id="vols" viewBox="0 0 5658 4000"></svg>
+ 
+    <!-- Destinations de page1.html (placées par style-map.css) -->
+    <div class="destination available" id="dest-france"><div class="dot"></div><div class="label">FRANCE</div></div>
+    <div class="destination available" id="dest-espagne"><div class="dot"></div><div class="label">ESPAGNE</div></div>
+    <div class="destination available line-bl" id="dest-portugal"><div class="dot"></div><div class="label">PORTUGAL</div></div>
+    <div class="destination available" id="dest-turquie"><div class="dot"></div><div class="label">TURQUIE</div></div>
+    <div class="destination available" id="dest-senegal"><div class="dot"></div><div class="label">SÉNÉGAL</div></div>
+    <div class="destination available" id="dest-maroc"><div class="dot"></div><div class="label">MAROC</div></div>
+    <div class="destination available" id="dest-tunisie"><div class="dot"></div><div class="label">TUNISIE</div></div>
+    <div class="destination available line-tl" id="dest-angleterre"><div class="dot"></div><div class="label">ANGLETERRE</div></div>
+    <div class="destination available line-tr" id="dest-paysbas"><div class="dot"></div><div class="label">PAYS-BAS</div></div>
+    <div class="destination available" id="dest-usa"><div class="dot"></div><div class="label">ÉTATS-UNIS</div></div>
+ 
+    <div class="destination locked" id="dest-italie"><div class="dot">🔒</div><div class="label">ITALIE</div></div>
+    <div class="destination locked" id="dest-kenya"><div class="dot">🔒</div><div class="label">KENYA</div></div>
+    <div class="destination locked" id="dest-afriquesud"><div class="dot">🔒</div><div class="label">AFRIQUE DU SUD</div></div>
+    <div class="destination locked" id="dest-australie"><div class="dot">🔒</div><div class="label">AUSTRALIE</div></div>
+    <div class="destination locked" id="dest-mexique"><div class="dot">🔒</div><div class="label">MEXIQUE</div></div>
+ 
+    <!-- Nouveaux pays : ajuster top / left si un point tombe à côté -->
+    <div class="destination nouveau" style="top:36%;left:20%" hidden><div class="dot"></div><div class="label">CANADA</div></div>
+    <div class="destination nouveau" style="top:66%;left:33%" hidden><div class="dot"></div><div class="label">BRÉSIL</div></div>
+    <div class="destination nouveau" style="top:78%;left:30%" hidden><div class="dot"></div><div class="label">ARGENTINE</div></div>
+    <div class="destination nouveau" style="top:34%;left:70%" hidden><div class="dot"></div><div class="label">RUSSIE</div></div>
+    <div class="destination nouveau" style="top:54%;left:69%" hidden><div class="dot"></div><div class="label">INDE</div></div>
+    <div class="destination nouveau" style="top:47%;left:75%" hidden><div class="dot"></div><div class="label">CHINE</div></div>
+    <div class="destination nouveau" style="top:47%;left:85%" hidden><div class="dot"></div><div class="label">JAPON</div></div>
+  </div>
+ 
+  <section id="final" hidden>
+    <h1>Prêt à embarquer avec vous</h1>
+    <!-- À MODIFIER : adresse mail et nom du CV -->
+    <a class="btn principal" href="mailto:louismaheut0@gmail.com?subject=Stage%20communication%20et%20événementiel">Me contacter pour le stage</a>
+    <a class="btn" href="images/CV-louis-maheut.png" download>Télécharger mon CV</a>
+    <a class="retour" href="index.html">Recommencer le voyage</a>
+  </section>
+</main>
+ 
+<div id="controle">
+  <section class="airport">
+    <div class="airport-content">
+      <div class="airport-sign">CONTRÔLE DE SÉCURITÉ</div>
+      <div id="ecran"></div>
+      <div class="conveyor">
+        <div class="belt stop"></div>
+        <div class="suitcase">
+          <!-- La valise : colle ici la ligne <img> de ta page d’accueil -->
+<img src="images/valise.webp" alt="Valise de voyage">        </div>
+        <div id="scanner">RAYONS X</div>
+      </div>
+      <button id="startButton" class="visible">PASSER LE CONTRÔLE</button>
+    </div>
+  </section>
+ 
+  <p id="alerte" role="alert" hidden>BAGAGE EN SURCHARGE CRÉATIVE</p>
+ 
+  <article id="etiquette" hidden>
+    <header>CARTE D’EMBARQUEMENT</header>
+    <dl>
+      <dt>PASSAGER</dt><dd>Louis Maheut</dd>
+      <dt>STATUT</dt><dd>Prêt à embarquer</dd>
+      <dt>MISSION</dt><dd>Stage communication et événementiel</dd>
+      <dt>DÉPART</dt><dd>1er mars 2027</dd>
+      <dt>DESTINATION</dt><dd>Votre entreprise</dd>
+    </dl>
+    <div class="codebarre"></div>
+  </article>
+</div>
+ 
+<div id="hublot" hidden></div>
+<script src="script-etape6.js"></script>
+</body>
+</html>
+ 

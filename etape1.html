@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Portfolio Louis Maheut</title>
+    <!-- On force le nouveau CSS -->
+    <link rel="stylesheet" href="style-etape1.css?v=5">
+</head>
+<body style="background-color: #000;">
+
+    <!-- L'AVION GÉANT QUI TIRE LE FONDU NOIR -->
+    <div id="plane-wipe-wrapper">
+        <div id="wipe-black-curtain"></div>
+        <img src="images/avion.png" id="wipe-plane" alt="Avion">
+    </div>
+
+    <!-- ÉCRAN NOIR POUR LE FONDU D'OUVERTURE -->
+    <div id="black-fade-in"></div>
+
+    <audio id="stamp-sound" src="sons/tampon.mp3" preload="auto"></audio>
+
+    <main id="room-portugal">
+<div id="inventory-bar">
+    <div id="inventory-text">OBJETS TROUVÉS : <span id="counter">0</span> / 3</div>
+</div>
+        <img src="images/badge.png" class="objet deco" id="deco-badge" alt="Badge">
+        <img src="images/bracelet.png" class="objet deco" id="deco-bracelet" alt="Bracelet festival">
+        <img src="images/affiche.png" class="objet deco" id="deco-affiche" alt="Affiche The Social Network">
+        <img src="images/panneau.png" class="objet deco" id="deco-panneau" alt="Panneau directionnel">
+
+        <img src="images/camera.png" class="objet key-item" id="item-camera" data-target="modal-camera" alt="Caméra">
+        <img src="images/carnet.png" class="objet key-item" id="item-carnet" data-target="modal-carnet" alt="Carnet de notes">
+        <img src="images/clap.png" class="objet key-item" id="item-clap" data-target="modal-clap" alt="Clap de cinéma">
+
+        <div id="modal-camera" class="modal">
+            <div class="modal-content"><button class="close-btn">×</button><h2>MA CAMÉRA</h2></div>
+        </div>
+
+        <div id="modal-carnet" class="modal">
+            <div class="modal-content"><button class="close-btn">×</button><h2>MON CARNET DE CROQUIS</h2></div>
+        </div>
+
+        <div id="modal-clap" class="modal">
+            <div class="modal-content"><button class="close-btn">×</button><h2>MON CLAP DE CINÉMA</h2></div>
+        </div>
+
+        <!-- L'ÉCRAN DE FIN (PASSEPORT SEUL) -->
+        <div id="success-screen">
+            <div class="passport-page">
+                <img src="images/tampon-portugal.png" id="stamp" alt="Tampon validé">
+                <h1 id="unlock-text">DESTINATION SUIVANTE DÉBLOQUÉE</h1>
+            </div>
+        </div>
+    </main>
+
+    <!-- On force le nouveau JS -->
+    <script src="script-etape1.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Rue — Portfolio Louis Maheut</title>
+    <link rel="stylesheet" href="style-etape3.css?v=2">
+</head>
+ 
+<body>
+ 
+    <!-- AVION GÉANT + FONDU NOIR (sortie de l'étape 3) -->
+    <div id="plane-wipe-wrapper">
+        <div id="wipe-black-curtain"></div>
+        <img src="images/avion.png" id="wipe-plane" alt="Avion">
+    </div>
+ 
+    <!-- RIDEAU NOIR QUI SE RETIRE (entrée dans l'étape 3) -->
+    <div id="curtain-wipe-in"></div>
+ 
+    <audio id="stamp-sound" src="sons/tampon.mp3" preload="auto"></audio>
+ 
+    <main id="street-level">
+        <!-- Décor : mur, affiche, logos de marques -->
+        <div id="building-wall">
+        </div>
+ 
+        <div id="street-road">
+            <div class="road-lines"></div>
+            <div id="passing-car"><img src="images/voiture.png" alt="Voiture"></div>
+            <div id="dropped-suitcase"><img src="images/valise-fermee.png" alt="Valise tombée sur la route"></div>
+        </div>
+ 
+        <!-- QUESTION : style notifications de réseaux sociaux (apparaît seule après la chute) -->
+        <div id="choice-overlay" class="hidden">
+            <div class="choice-title" id="choice-title">
+                <p>Une valise est tombée de la voiture.</p>
+                <h2>Que faites-vous ?</h2>
+            </div>
+            <div class="choice-bubbles" role="group" aria-labelledby="choice-title">
+                <!-- --ml = décalage horizontal, --r = inclinaison : change-les pour "désaligner" autrement -->
+                <!-- Mets tes vraies icônes dans images/ (sinon l'icône de secours en dégradé s'affiche) -->
+                <button class="action-btn" data-action="open" style="--i:0;--ml:0%;--r:-3deg;--g:linear-gradient(135deg,#feda75,#d62976 55%,#8a3ab9)">
+                    <span class="ico"><img src="images/icon-instagram.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+                    <span class="app">Instagram<time>maintenant</time></span>
+                    <span class="txt">Je l’ouvre pour voir ce qu’il y a dedans.</span>
+                </button>
+                <button class="action-btn" data-action="look" style="--i:1;--ml:20%;--r:2.5deg;--g:linear-gradient(135deg,#3b9bff,#1877f2)">
+                    <span class="ico"><img src="images/icon-facebook.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z" fill="#fff"/></svg></span>
+                    <span class="app">Facebook<time>maintenant</time></span>
+                    <span class="txt">Je regarde à l'intérieur pour retrouver son propriétaire.</span>
+                </button>
+                <button class="action-btn" data-action="check" style="--i:2;--ml:7%;--r:-1.5deg;--g:linear-gradient(135deg,#6ff08c,#1fb55a)">
+                    <span class="ico"><img src="images/icon-whatsapp.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-7l-4.5 3.5V17H5a2 2 0 01-2-2V7a2 2 0 012-2z" fill="#fff"/></svg></span>
+                    <span class="app">WhatsApp<time>maintenant</time></span>
+                    <span class="txt">Je vérifie son contenu avant de faire quoi que ce soit.</span>
+                </button>
+            </div>
+        </div>
+ 
+        <!-- VALISE OUVERTE -->
+        <div id="suitcase-open-view" class="hidden">
+            <div id="suitcase-interior">
+                <img src="images/valise-ouverte.png" id="valise-fond" alt="Intérieur de la valise">
+                <!-- La valise fermée s'efface pour donner l'effet d'ouverture -->
+                <img src="images/valise-fermee.png" id="valise-couvercle" alt="">
+ 
+                <!-- Objets en tas : on les déplace pour fouiller (--i = ordre d'apparition, --r = inclinaison) -->
+                <img src="images/obj-cinema.jpg"   class="suitcase-item" id="item-cinema"  alt="Références cinéma"  title="Références cinéma"  data-target="modal-cinema"  tabindex="0" role="button" draggable="false" style="--i:0;--r:-4deg">
+                <img src="images/obj-photo.png"    class="suitcase-item" id="item-photo"   alt="Photo"             title="Photo"             data-target="modal-photo"   tabindex="0" role="button" draggable="false" style="--i:1;--r:5deg">
+                <img src="images/obj-dessin.png"   class="suitcase-item" id="item-dessin"  alt="Dessin"            title="Dessin"            data-target="modal-dessin"  tabindex="0" role="button" draggable="false" style="--i:2;--r:-3deg">
+                <img src="images/obj-ordi.png"     class="suitcase-item" id="item-ordi"    alt="Ordinateur"        title="Ordinateur"        data-target="modal-ordi"    tabindex="0" role="button" draggable="false" style="--i:3;--r:2deg">
+                <img src="images/obj-puzzle.webp"  class="suitcase-item" id="item-puzzle"  alt="Puzzle"            title="Puzzle"            data-target="modal-puzzle"  tabindex="0" role="button" draggable="false" style="--i:4;--r:12deg">
+                <img src="images/logo.png.png"    class="suitcase-item" id="item-logos"   alt="Logos"             title="Logos"             data-target="modal-logos"   tabindex="0" role="button" draggable="false" style="--i:5;--r:-6deg">
+                <img src="images/passport.png"  class="suitcase-item" id="item-tickets" alt="Tickets de voyage" title="Tickets de voyage" data-target="modal-tickets" tabindex="0" role="button" draggable="false" style="--i:6;--r:4deg">
+ 
+                <!-- Billet d'avion au fond de la valise -->
+                <div id="flight-ticket" role="button" tabindex="-1" aria-disabled="true" aria-label="Prendre le billet d'avion pour la prochaine étape">
+                    <img src="images/billet-avion.jpg" alt="Billet d'avion">
+                    <div class="ticket-pulse"></div>
+                </div>
+            </div>
+            <p id="drag-hint">Faites glisser les objets pour fouiller la valise. Cliquez sur l’un d’eux pour en savoir plus.<br><span id="drag-count"></span></p>
+        </div>
+ 
+        <!-- MODALES DES OBJETS (textes à personnaliser) -->
+        <div id="modal-cinema" class="modal"><div class="modal-content"><button class="close-btn" aria-label="Fermer">×</button>
+            <h2>LE CINÉMA</h2>
+            <div class="project-details"><p>Le storytelling est la clé d'une bonne communication. J'aime construire des événements comme on réalise un film : avec un début accrocheur, des péripéties mémorables et un final impactant.</p></div></div></div>
+ 
+        <div id="modal-puzzle" class="modal"><div class="modal-content"><button class="close-btn" aria-label="Fermer">×</button>
+            <h2>UN PUZZLE</h2>
+            <div class="project-details"><p>L'événementiel, c'est comme un puzzle : réunir de multiples prestataires, gérer la logistique et la technique pour créer une image finale parfaite.</p></div></div></div>
+ 
+        <div id="modal-photo" class="modal"><div class="modal-content"><button class="close-btn" aria-label="Fermer">×</button>
+            <h2>LA PHOTO</h2>
+            <div class="project-details"><p>Une photo, c’est avant tout un moment capturé qui raconte quelque chose. Elle m’aide à travailler mon regard sur la lumière, l’ambiance et les petits détails qui rendent un visuel réussi.</p></div></div></div>
+ 
+        <div id="modal-dessin" class="modal"><div class="modal-content"><button class="close-btn" aria-label="Fermer">×</button>
+            <h2>LE DESSIN</h2>
+            <div class="project-details"><p>Avant le logiciel, il y a le crayon. Mes croquis sont le point de départ de mes idées, de mes visuels et de mes concepts.</p></div></div></div>
+ 
+        <div id="modal-ordi" class="modal"><div class="modal-content"><button class="close-btn" aria-label="Fermer">×</button>
+            <h2>MON OUTIL DE TRAVAIL</h2>
+            <div class="project-details"><p>C'est ici que mes idées prennent forme : création graphique, montage, suivi de projet et organisation d'événements.</p></div></div></div>
+ 
+        <div id="modal-logos" class="modal"><div class="modal-content"><button class="close-btn" aria-label="Fermer">×</button>
+            <h2>LES LOGOS</h2>
+            <div class="project-details"><p>J’aime concevoir des logos simples et efficaces, capables de refléter l’univers d’un projet dès le premier regard. Voici celui que j’ai créé pour un projet.</p></div></div></div>
+ 
+        <div id="modal-tickets" class="modal"><div class="modal-content"><button class="close-btn" aria-label="Fermer">×</button>
+            <h2>MES VOYAGES</h2>
+            <div class="project-details"><p>Chaque voyage nourrit ma curiosité : d'autres cultures, d'autres façons de faire, d'autres idées à ramener.</p></div></div></div>
+ 
+        <!-- FIN DE L'ÉTAPE 3 -->
+        <div id="success-screen">
+            <div class="passport-page">
+                <img src="" id="stamp" alt="Tampon validé">
+                <h1 id="unlock-text">NOUVEAU TAMPON OBTENU</h1>
+            </div>
+        </div>
+    </main>
+ 
+    <script src="script-etape3.js?v=2"></script>
+</body>
+</html>
+ 

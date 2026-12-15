@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musée — Portfolio Louis Maheut</title>
+    <!-- On force le nouveau CSS -->
+    <link rel="stylesheet" href="style-etape2.css?v=5">
+</head>
+
+<body style="background-color: #000;">
+
+    <!-- LE RIDEAU NOIR QUI SE RETIRE (Dans la continuité de l'avion !) -->
+    <div id="curtain-wipe-in"></div>
+
+    <audio id="stamp-sound" src="sons/tampon.mp3" preload="auto"></audio>
+
+    <section id="city-view">
+        <div class="clickable-zone" id="zone-musee1" title="Entrer"></div>
+        <div class="clickable-zone" id="zone-musee2" title="Entrer"></div>
+        <div class="clickable-zone" id="zone-musee3" title="Entrer"></div>
+    </section>
+
+    <main id="museum-room" class="hidden">
+        <div class="museum-wall"></div>
+        <div class="museum-floor"></div>
+        <div id="red-carpet"></div>
+
+        <div class="artworks-gallery">
+            <div class="spotlight"></div>
+            <div class="artwork-container" data-target="modal-affiche">
+                <div class="frame"><img src="images/affiche-retro-gaming.png" alt="Affiche"></div>
+                <div class="artwork-label"><span class="label-title">01. AFFICHE</span><span class="label-desc">Louis Maheut</span></div>
+            </div>
+            <div class="artwork-container" data-target="modal-identite">
+                <div class="frame"><img src="images/refonte.png" alt="Identité"></div>
+                <div class="artwork-label"><span class="label-title">02. IDENTITÉ VISUELLE</span><span class="label-desc">Louis Maheut</span></div>
+            </div>
+            <div class="artwork-container" data-target="modal-photo">
+                <div class="frame"><img src="images/photos.png" alt="Photo"></div>
+                <div class="artwork-label"><span class="label-title">03. PHOTOGRAPHIE</span><span class="label-desc">Louis Maheut</span></div>
+            </div>
+            <div class="artwork-container" data-target="modal-mise-en-page">
+                <div class="frame"><img src="images/magasine.png" alt="Mise en page"></div>
+                <div class="artwork-label"><span class="label-title">04. MISE EN PAGE</span><span class="label-desc">Louis Maheut</span></div>
+            </div>
+        </div>
+
+        <div class="rope-barrier">
+            <div class="post"></div><div class="rope"></div>
+            <div class="post"></div><div class="rope"></div>
+            <div class="post"></div><div class="rope"></div>
+            <div class="post"></div><div class="rope"></div>
+            <div class="post"></div>
+        </div>
+
+        <div id="museum-bench"></div>
+
+        <div id="exit-door">
+            <div class="exit-sign">EXIT</div>
+            <div class="door-frame"><div class="door-panel"></div></div>
+        </div>
+
+        <!-- MODALES -->
+        <div id="modal-affiche" class="modal"><div class="modal-content"><button class="close-btn">×</button><h2>AFFICHE PROMOTIONNELLE</h2><div class="project-details"><p>Affiche promotionnelle — Retro Gaming Festival (10 ans) <br>   <br>
+Création d’une affiche promotionnelle pour célébrer les 10 ans du Retro Gaming Festival à Saint-Lô. L’objectif était de concevoir un visuel immersif et immédiatement reconnaissable, mêlant esthétique rétro des années 90 (pixel art, blocs isométriques, références cultes) et hiérarchisation claire des informations clés (dates, lieu, concert et animations) afin de capter l’attention du public dès le premier regard.   </p></div></div></div>
+        <div id="modal-identite" class="modal"><div class="modal-content"><button class="close-btn">×</button><h2>IDENTITÉ VISUELLE</h2><div class="project-details"><p>L’Atelier du Grain — Refonte d’identité visuelle <br>    <br>
+Modernisation de l’image de marque d’une boulangerie artisanale et torréfaction de spécialité. Création d’un nouveau logotype typographique accompagné d’un monogramme, définition d’une charte graphique chaleureuse et déclinaison sur l’ensemble des supports de communication et de packaging
+.</p></div></div></div>
+        <div id="modal-photo" class="modal"><div class="modal-content"><button class="close-btn">×</button><h2>PHOTOGRAPHIE</h2><div class="project-details"><p> Photographie prise lors d’un voyage aux Pays-Bas en 2026 avec mon Canon EOS R50, puis retouchée sur Lightroom pour faire ressortir les détails de la pierre et les couleurs du cadran solaire.   </p></div></div></div>
+        <div id="modal-mise-en-page" class="modal"><div class="modal-content"><button class="close-btn">×</button><h2>MISE EN PAGE ÉDITORIALE</h2><div class="project-details"><p>Mise en page éditoriale <br>   <br>
+Conception d’un article de magazine mettant en valeur l’histoire et les incontournables de Tenerife . Travail sur la structure en colonnes, le choix et la hiérarchie typographique, les habillages de texte et la mise en scène photographique</p></div></div></div>
+
+        <!-- FIN PAGE 2 -->
+        <div id="success-screen">
+            <div class="passport-page">
+                <img src="images/italie.svg" id="stamp" alt="Tampon validé">
+                <h1 id="unlock-text">NOUVEAU TAMPON OBTENU</h1>
+            </div>
+        </div>
+    </main>
+
+    <script src="script-etape2.js?v=5"></script>
+</body>
+</html>

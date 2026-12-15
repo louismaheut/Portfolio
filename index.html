@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Louis Maheut — Portfolio</title>
+    <!-- On force le cache avec ?v=10 -->
+    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="controle.css">  <!-- après style.css -->
+<script src="controle.js" defer></script>    <!-- après script.js -->
+</head>
+<body>
+    
+    <!-- Audio de l'aéroport (Assure-toi que le fichier est bien dans le dossier "sons") -->
+    <audio id="airport-sound" src="sons/ton-son.mp3" preload="auto"></audio>
+
+    <main id="portfolio">
+
+        <!-- INTRODUCTION -->
+        <section class="intro">
+            <div class="intro-content">
+                <div class="board-title">
+                    ✈ PASSAGER
+                </div>
+                <div class="board-name">
+                    LOUIS MAHEUT
+                </div>
+                <div class="board-status-label">
+                    STATUT
+                </div>
+                <div class="board-status">
+                    PRÊT À EMBARQUER
+                </div>
+            </div>
+
+            <!-- IMAGES À LA JONCTION (TAMPONS AVEC SONS) -->
+            <div class="image-strip">
+                <img src="images/1.png" alt="NYC" data-sound="sons/nyc.mp3">
+                <img src="images/2.png" alt="londres" data-sound="sons/londres.mp3#t=20">
+                <img src="images/3.png" alt="mexique1" data-sound="sons/mexique1.mp3">
+                <img src="images/4.png" alt="japon" data-sound="sons/japon.mp3">
+                <img src="images/5.png" alt="paysbas" data-sound="sons/paysbas.mp3">
+                <img src="images/6.png" alt="Kenya" data-sound="sons/kenya.mp3">
+                <img src="images/7.png" alt="italie" data-sound="sons/italie.mp3">
+                <img src="images/8.png" alt="Australie" data-sound="sons/australie.mp3">
+                <img src="images/9.png" alt="france" data-sound="sons/france.mp3">
+                <img src="images/10.png" alt="egypte" data-sound="sons/egypte.mp3">
+                <img src="images/11.png" alt="mexique2" data-sound="sons/mexique2.mp4">
+            </div>
+        </section>
+
+        <!-- ZONE DE LA VALISE -->
+        <section class="airport">
+            <div class="airport-content">
+                <div class="airport-sign">
+                    CONTRÔLE DES BAGAGES
+                </div>
+
+                <div class="conveyor">
+                    <div class="belt"></div>
+
+                    <div class="suitcase">
+                        <img src="images/valise.webp" alt="Valise de voyage">
+                    </div>
+                </div>
+
+                <button id="startButton">
+                    COMMENCER LE VOYAGE
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- On force le cache avec ?v=10 -->
+    <script src="script.js?v=10"></script>
+
+</body>
+</html>
