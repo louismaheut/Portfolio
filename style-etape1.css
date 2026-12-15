@@ -44,6 +44,11 @@
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
 body { background-color: #000; overflow: hidden; }
  
+/* Unité de mesure qui s'adapte à la largeur ET à la hauteur de l'écran :
+   on prend la plus petite des deux, donc tout reste visible sur un MacBook */
+:root { --u: min(1vw, 1.8vh); }
+@supports (height: 100dvh) { :root { --u: min(1vw, 1.8dvh); } }
+ 
 /* Conteneur principal - le fond est géré par JS ! */
 /* 100dvh = hauteur réelle visible sur téléphone (sans la barre d'adresse) */
 #room-portugal {
@@ -55,12 +60,12 @@ body { background-color: #000; overflow: hidden; }
    INVENTAIRE ET OBJETS
 ========================= */
 #inventory-bar {
-    position: absolute; bottom: 0; left: 0; width: 100%; height: clamp(50px, 14vh, 120px);
+    position: absolute; bottom: 0; left: 0; width: 100%; height: max(50px, calc(var(--u) * 8.3));
     background: rgba(0, 0, 0, 0.6); border-top: 2px solid #1a5b8c; z-index: 10; box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
 }
 #inventory-text {
     position: absolute; top: -2em; left: clamp(10px, 2vw, 20px);
-    color: white; font-size: clamp(13px, 2vw, 20px); font-weight: bold; letter-spacing: 0.1em; text-shadow: 2px 2px 5px black;
+    color: white; font-size: max(13px, calc(var(--u) * 1.4)); font-weight: bold; letter-spacing: 0.1em; text-shadow: 2px 2px 5px black;
 }
 #counter { color: #FF9900; font-size: 1.2em; }
  
@@ -75,14 +80,14 @@ body { background-color: #000; overflow: hidden; }
 .objet.found { filter: sepia(0.5) hue-rotate(-20deg) saturate(2) brightness(1.1) drop-shadow(0 0 15px gold) !important; pointer-events: none; z-index: 50 !important; }
  
 /* Positions (en %) et tailles des objets
-   clamp(minimum, taille selon l'écran, maximum d'origine) */
-#deco-badge    { top: 20%; left: 15%; width: clamp(70px, 10vw, 150px); }
-#deco-bracelet { top: 70%; left: 80%; width: clamp(55px, 8vw, 120px); }
-#deco-affiche  { top: 10%; left: 60%; width: clamp(70px, 10vw, 150px); }
-#deco-panneau  { top: 60%; left: 10%; width: clamp(90px, 14vw, 200px); }
-#item-camera   { top: 50%; left: 30%; width: clamp(70px, 10vw, 140px); }
-#item-carnet   { top: 60%; left: 45%; width: clamp(80px, 11vw, 160px); }
-#item-clap     { top: 30%; left: 75%; width: clamp(65px, 9vw, 130px); }
+   max(minimum, taille proportionnelle à l'écran) : ils grandissent et rétrécissent avec la fenêtre */
+#deco-badge    { top: 20%; left: 15%; width: max(70px, calc(var(--u) * 10.4)); }
+#deco-bracelet { top: 70%; left: 80%; width: max(55px, calc(var(--u) * 8.3)); }
+#deco-affiche  { top: 10%; left: 60%; width: max(70px, calc(var(--u) * 10.4)); }
+#deco-panneau  { top: 60%; left: 10%; width: max(90px, calc(var(--u) * 13.9)); }
+#item-camera   { top: 50%; left: 30%; width: max(70px, calc(var(--u) * 9.7)); }
+#item-carnet   { top: 60%; left: 45%; width: max(80px, calc(var(--u) * 11.1)); }
+#item-clap     { top: 30%; left: 75%; width: max(65px, calc(var(--u) * 9)); }
  
 /* =========================
    MODALES (Pop-ups)
