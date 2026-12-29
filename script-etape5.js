@@ -1,4 +1,5 @@
 
+
 /* ===== Étape 5 — Dans les coulisses de l’événement ===== */
  
 /* ---- À ADAPTER : chemins de tes fichiers ---- */
@@ -12,28 +13,28 @@ const CONFIG = {
 /* ---- Contenus des 4 objets (à personnaliser) ---- */
 const CONTENUS = {
   poster: {
-    sub: 'Création graphique',
-    t: 'Affiches & identités visuelles',
-    p: 'Des visuels pensés pour donner une vraie présence à un événement, bien avant son ouverture.',
-    l: ['Affiches d’événements et supports imprimés', 'Identités visuelles : logos, couleurs, typographies', 'Déclinaisons print et digital : flyers, bannières, signalétique']
+    sub: 'Communication événementielle',
+    t: 'Le Village d’Omaha',
+    p: 'Un festival autour du Débarquement, organisé au camping pendant les commémorations.',
+    l: ['Réunions avec la direction, l’équipe com’ et le musée D-Day Omaha', 'Stories et visuels déclinés à partir du flyer', 'Réunion presse avec Ouest-France']
   },
   phone: {
-    sub: 'Flower Camping Omaha Beach · Village d’Omaha',
-    t: 'Vidéos & publications',
-    p: 'Les contenus réalisés pour les réseaux du Flower Camping Omaha Beach et du Village d’Omaha.',
-    l: ['Vidéos courtes, reels et stories', 'Publications et visuels pour les réseaux sociaux', 'Calendrier éditorial et suivi des publications']
+    sub: 'Audiovisuel et réseaux sociaux',
+    t: 'Vidéos et publications',
+    p: 'Du scénario à la publication, pour Instagram, TikTok et Facebook.',
+    l: ['Vidéos sur le restaurant et l’épicerie : environ 10 000 vues', 'Fresque sur un bunker : 71 374 vues', 'Stories, TikTok et réponses aux messages']
   },
   badge: {
-    sub: 'Accréditation · Village d’Omaha',
-    t: 'Dans les coulisses',
-    p: 'Une expérience de terrain au cœur de l’organisation : préparer, installer, accueillir.',
-    l: ['Participation à l’organisation du Village d’Omaha', 'Travail en équipe et gestion des imprévus', 'Accueil et relation avec le public']
+    sub: 'Flower Camping Omaha Beach · 20 avril au 12 juin 2026',
+    t: 'Dans l’équipe',
+    p: 'Huit semaines au sein de l’équipe communication, à Vierville-sur-Mer.',
+    l: ['Tournages sur le terrain pendant le festival', 'Adaptation à la météo, aux pannes et aux délais courts', 'Accueil et orientation des vacanciers']
   },
   ecran: {
-    sub: 'Audiovisuel',
-    t: 'Audiovisuel, montage & contenus',
-    p: 'Du tournage à la diffusion : le contenu est monté, calé et prêt à passer à l’écran.',
-    l: ['Montage vidéo et étalonnage', 'Création de contenus audiovisuels', 'Habillage et diffusion des contenus']
+    sub: 'Web et référencement',
+    t: 'La page « Le Ponton »',
+    p: 'Création et mise en ligne de la page du restaurant sur WordPress.',
+    l: ['Photos prises pendant le service', 'Page traduite en anglais, allemand et néerlandais', 'Fiche Google : 23 777 utilisateurs au 8 juin 2026']
   }
 };
  
@@ -126,6 +127,10 @@ async function finale() {
   bs.classList.add('alive');
   await wait(1500);
  
+  // Les résultats du festival s’affichent sur l’écran géant
+  bs.classList.add('resultats');
+  await wait(5500);
+
   // 4) La map s’affiche sur tous les écrans
   ecrans.forEach((s) => s.classList.add('map'));
   await wait(3200);
