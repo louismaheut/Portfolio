@@ -5,11 +5,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Étape 5 — Escale à Vierville-sur-Mer</title>
-<link rel="stylesheet" href="style-etape5.css?v=4">
+<link rel="stylesheet" href="style-etape5.css?v=5">
 </head>
 <body>
-<div id="entree"></div>
-<main>
+<section id="voyage">
+  <svg viewBox="0 0 760 580" aria-label="Carte de la Normandie">
+    <g id="carte">
+      <path d="M88.2 441.0 L84.3 405.0 L78.4 378.0 L88.2 330.0 L74.5 270.0 L35.3 219.0 L31.4 171.0 L11.8 114.0 L74.5 135.0 L143.1 123.0 L150.9 159.0 L135.2 192.0 L162.7 225.0 L188.2 213.0 L213.6 217.5 L270.5 228.0 L333.2 246.0 L370.4 243.0 L407.7 222.0 L437.1 204.0 L480.2 195.0 L431.2 192.0 L405.7 177.0 L431.2 117.0 L464.5 102.0 L533.1 69.0 L603.7 51.0 L662.5 12.0 L725.2 90.0 L735.0 195.0 L705.6 300.0 L676.2 375.0 L588.0 420.0 L548.8 510.0 L450.8 495.0 L392.0 525.0 L274.4 495.0 L186.2 480.0Z"/>
+      <text x="300" y="300">NORMANDIE</text>
+    </g>
+  </svg>
+  <p id="titre-carte">Prochaine escale…</p>
+  <button id="panneau">
+    <small>Vierville-sur-Mer</small>
+    <strong>Stage au Camping Omaha Beach</strong>
+    <em>Cliquer pour découvrir ➜</em>
+  </button>
+</section>
+
+<main hidden>
   <header>
     <p class="enseigne">ESCALE · VIERVILLE-SUR-MER</p>
     <h1>Stage en communication au Flower Camping Omaha Beach</h1>
@@ -60,6 +74,6 @@
 </main>
 <div id="fin"><img id="tampon" src="images/tampon-usa.png" alt="Étape validée"></div>
 <img id="avion" src="images/avion.png" alt="">
-<script src="script-etape5.js?v=4"></script>
+<script src="script-etape5.js?v=5"></script>
 </body>
 </html>
