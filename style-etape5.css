@@ -6,7 +6,6 @@ main{max-width:1240px;margin:auto;padding:32px 20px 40px;text-align:center}
 .enseigne{display:inline-block;padding:10px 24px;background:#FF9900;color:#111;font-weight:bold;letter-spacing:4px;border-radius:4px;box-shadow:0 8px 18px #000a}
 h1{font-size:clamp(22px,3vw,34px);margin:18px 0 8px;text-shadow:0 3px 10px #000}
 header>p:last-child{color:#bbb}
-.panneaux{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:32px 0;text-align:left}
 article{display:flex;flex-direction:column;gap:12px;padding:24px;background:linear-gradient(#fbf8f2,#e9e3d8);color:#1d2430;border:8px solid #111;border-radius:6px;box-shadow:0 6px 8px #0009,0 30px 50px #000b,inset 0 2px 6px #0003;line-height:1.5}
 .porte{color:#a85b00;font-weight:bold;font-size:13px;letter-spacing:3px;text-transform:uppercase}
 h2{font-size:23px;line-height:1.25;min-height:2.5em}
@@ -27,27 +26,41 @@ ul{padding-left:18px;font-size:15px}
 #avion{position:fixed;z-index:11;top:30%;left:0;width:clamp(320px,60vw,900px);transform:translateX(-110%);visibility:hidden}
 #avion.on{visibility:visible;animation:vol 1.8s ease-in-out forwards}
 @keyframes vol{to{transform:translateX(110vw)}}
-@media (max-width:920px){.panneaux{grid-template-columns:1fr;max-width:520px;margin-inline:auto}h2{min-height:0}}
 
-/* ===== Arrivée sur Vierville ===== */
+
+/* ===== Carte satellite ===== */
 [hidden]{display:none!important}
-#voyage{position:fixed;inset:0;z-index:8;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#2a6c92,#0b2a42 60%,#051420)}
-#voyage svg{width:100%;height:100%}
-#carte{transform:translate(380px,290px) scale(.9) translate(-380px,-290px);animation:plonge 4.2s 1.4s cubic-bezier(.65,0,.25,1) forwards}
-#carte path{fill:#6f8f55;stroke:#f3ddae;stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 6px 8px #000a)}
-#carte text{fill:#fff;font:bold 30px Arial;letter-spacing:8px;text-anchor:middle;animation:efface 1.2s 2.6s forwards}
-@keyframes plonge{to{transform:translate(380px,290px) scale(9) translate(-213.6px,-218px)}}
-@keyframes efface{to{opacity:0}}
-#titre-carte{position:absolute;top:8vh;width:100%;text-align:center;font-size:clamp(18px,3vw,30px);letter-spacing:5px;text-transform:uppercase;text-shadow:0 3px 10px #000}
-#panneau{position:absolute;left:50%;bottom:50%;translate:-50%;width:min(420px,88vw);padding:20px;background:#FF9900;color:#111;border:5px solid #fff;border-radius:10px;cursor:pointer;box-shadow:0 30px 50px #000b;opacity:0;pointer-events:none;animation:plante .7s 5.6s cubic-bezier(.2,1.5,.4,1) forwards}
+#carte{position:fixed;inset:0;z-index:0;background:#0b2a42}
+#carte .leaflet-tile-pane{filter:contrast(1.2) saturate(1.2)}
+#carte .leaflet-relief-pane{mix-blend-mode:soft-light}
+#lumiere{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 20% 10%,#ffd59a55,transparent 55%),radial-gradient(ellipse at center,transparent 45%,#000b)}
+.region{color:#fff;font:bold 13px Arial;letter-spacing:3px;text-transform:uppercase;text-align:center;text-shadow:0 2px 6px #000,0 0 3px #000;white-space:nowrap}
+body.missions #carte{filter:brightness(.45) blur(2px)}
+#voyage{position:fixed;inset:0;z-index:8;pointer-events:none}
+#titre-carte{position:absolute;top:8vh;width:100%;text-align:center;font-size:clamp(17px,3vw,28px);letter-spacing:5px;text-transform:uppercase;text-shadow:0 3px 10px #000}
+#panneau{position:absolute;left:50%;bottom:54%;translate:-50%;width:min(420px,88vw);padding:20px;background:#FF9900;color:#111;border:5px solid #fff;border-radius:10px;cursor:pointer;box-shadow:0 30px 50px #000b;opacity:0;visibility:hidden}
+#panneau.pose{visibility:visible;opacity:1;pointer-events:auto;animation:plante .7s cubic-bezier(.2,1.5,.4,1) backwards}
 #panneau::after{content:'';position:absolute;left:50%;top:calc(100% + 5px);width:8px;height:60px;margin-left:-4px;background:linear-gradient(90deg,#777,#ddd,#777)}
 #panneau small,#panneau em{display:block;font:bold 13px Arial;letter-spacing:4px;text-transform:uppercase}
 #panneau strong{display:block;margin:10px 0 14px;font-size:clamp(22px,4vw,30px);line-height:1.2}
-@keyframes plante{from{opacity:0;transform:translateY(-70px) scale(1.2)}to{opacity:1;transform:none;pointer-events:auto}}
-#panneau:hover,#panneau:focus-visible{background:#ffb640}
-#voyage.depart{animation:depart .8s ease-in forwards}
-@keyframes depart{to{opacity:0;transform:scale(1.6)}}
-main:not([hidden]) header,main:not([hidden]) article{animation:arrive .8s both}
-main article:nth-child(2){animation-delay:.25s!important}
-main article:nth-child(3){animation-delay:.5s!important}
-@keyframes arrive{from{opacity:0;transform:translateY(50px)}}
+@keyframes plante{from{opacity:0;transform:translateY(-80px) scale(1.2)}}
+/* ===== Carrousel des missions ===== */
+main{position:relative;z-index:2;overflow:hidden}
+.aide{margin-top:14px;color:#ddd;font-size:14px}
+nav{display:flex;justify-content:center;gap:14px;margin:10px 0}
+nav button{width:44px;height:44px;border-radius:50%;border:1px solid #fff8;background:#0008;color:#fff;font-size:24px;cursor:pointer}
+.panneaux{position:relative;height:540px;margin-bottom:24px;perspective:1400px;touch-action:pan-y;user-select:none;text-align:left}
+.panneaux article{position:absolute;top:0;left:50%;width:min(430px,86vw);height:520px;margin-left:calc(min(430px,86vw)/-2);overflow:auto;transition:transform .7s cubic-bezier(.3,.9,.3,1),filter .7s}
+article[data-pos="0"]{z-index:3;transform:none}
+article[data-pos="1"]{z-index:2;transform:translateX(68%) translateZ(-260px) rotateY(-24deg);filter:brightness(.6);cursor:pointer}
+article[data-pos="2"]{z-index:2;transform:translateX(-68%) translateZ(-260px) rotateY(24deg);filter:brightness(.6);cursor:pointer}
+article:not([data-pos="0"])>*{pointer-events:none}
+.onglets{display:flex;gap:6px}
+.onglets button{flex:1;padding:10px 4px;border:0;border-bottom:3px solid #0002;background:none;font-weight:bold;cursor:pointer;color:#5c6470}
+.onglets button.actif{border-color:#FF9900;color:#111}
+.page{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;animation:arrive .4s}
+.page ul{font-size:17px;line-height:2}
+.page .exemple{flex:0;font-size:17px;padding:22px}
+.page .exemple b{font-size:26px}
+.page .tags span{font-size:16px;padding:9px 16px}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}}
