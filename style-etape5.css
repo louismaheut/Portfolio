@@ -73,3 +73,9 @@ h2{font-size:21px}
 #avion{left:0;transform:translateX(100vw)}
 #avion.on{animation:vol 1.8s ease-in-out forwards}
 @keyframes vol{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
+
+/* Tout le contenu visible sur chaque carte */
+.panneaux{height:640px}
+.panneaux article{height:620px;gap:14px}
+.panneaux article ul{font-size:16px;line-height:1.6}
+.panneaux .exemple{flex:0;margin-top:auto}
