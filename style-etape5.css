@@ -1,4 +1,5 @@
 
+
 /* ===== Étape 5 — Dans les coulisses ===== */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--s:1;--amber:#ffb84d;--ink:#ece8df;--panel:#14161c}
@@ -110,7 +111,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .screen.on{background:linear-gradient(120deg,#0d3556,#0a1a30 60%,#1b0f3a);box-shadow:inset 0 0 30px rgba(80,170,255,.35),0 0 60px rgba(80,170,255,.4)}
 .screen.on span{color:#7fc4ff}
 .screen.map{background:var(--map,repeating-linear-gradient(0deg,#0d2a3f 0 24px,#123a56 24px 25px)) center/cover no-repeat}
-.screen.map span,.screen.map 
 .screen.off{background:#000!important;box-shadow:none!important;transition:none;animation:none!important}
 .screen.off *{display:none}
  
@@ -224,3 +224,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (orientation:portrait) and (max-width:700px){.rotate-hint.on{display:flex}}
 @media (prefers-reduced-motion:reduce){.sign,.item,#backstage.lit .beam{animation:none}}
  
+/* ===== Thème Camping Omaha Beach ===== */
+:root{--amber:#ffd200}
+.room{background:radial-gradient(circle 110px at 3900px 1610px,#ffe9a0 60%,transparent 62%),
+  linear-gradient(#090d30 1100px,#2721b8 1380px,#f08a5d 1560px,#ffd27a 1630px,#1f6f9b 1630px,#0e2f4d)}
+.bulb{display:none}
+.poster-art{background:linear-gradient(#2721b8,#3b6fd8 45%,#f08a5d 75%,#ffd27a)}
+.poster-art b{font-size:54px}
+.ph-like{font-size:11px;color:#ffd200}
+.card b{color:#2721b8;font-size:28px}
+.web{position:absolute;inset:12px;background:#fff;color:#08357a;text-align:center;border-top:34px solid #08357a}
+.web b{display:block;margin-top:14px;font:700 34px Georgia,serif}
+.tv .web i{position:static;margin:8px 0;font-size:14px}
+.web em{display:block;height:92px;margin:0 20px;background:linear-gradient(#8ecbf0 55%,#1f6f9b 55% 70%,#c99a62 70%)}
+.tente{left:120px;top:540px;width:250px;height:170px;background:linear-gradient(90deg,#4d5a34 50%,#6b7a48 50%);clip-path:polygon(50% 0,100% 62%,92% 62%,92% 100%,8% 100%,8% 62%,0 62%)}
+.chiffres{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:28px;text-align:center;color:#fff;font-size:20px;opacity:0;transition:opacity 1s}
+.chiffres h3{grid-column:1/-1;color:#ffd200;letter-spacing:.12em}
+.chiffres b{display:block;font:400 76px/1 Impact,'Arial Narrow',sans-serif}
+.resultats .chiffres{opacity:1}
+.screen.map .chiffres{display:none}
