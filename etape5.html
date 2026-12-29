@@ -5,17 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Étape 5 — Escale à Vierville-sur-Mer</title>
-<link rel="stylesheet" href="style-etape5.css?v=5">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style-etape5.css?v=6">
 </head>
 <body>
+<div id="carte" aria-label="Vue satellite, de la Normandie à Vierville-sur-Mer"></div>
+<div id="lumiere"></div>
 <section id="voyage">
-  <svg viewBox="0 0 760 580" aria-label="Carte de la Normandie">
-    <g id="carte">
-      <path d="M88.2 441.0 L84.3 405.0 L78.4 378.0 L88.2 330.0 L74.5 270.0 L35.3 219.0 L31.4 171.0 L11.8 114.0 L74.5 135.0 L143.1 123.0 L150.9 159.0 L135.2 192.0 L162.7 225.0 L188.2 213.0 L213.6 217.5 L270.5 228.0 L333.2 246.0 L370.4 243.0 L407.7 222.0 L437.1 204.0 L480.2 195.0 L431.2 192.0 L405.7 177.0 L431.2 117.0 L464.5 102.0 L533.1 69.0 L603.7 51.0 L662.5 12.0 L725.2 90.0 L735.0 195.0 L705.6 300.0 L676.2 375.0 L588.0 420.0 L548.8 510.0 L450.8 495.0 L392.0 525.0 L274.4 495.0 L186.2 480.0Z"/>
-      <text x="300" y="300">NORMANDIE</text>
-    </g>
-  </svg>
-  <p id="titre-carte">Prochaine escale…</p>
+  <p id="titre-carte">Prochaine escale : la Normandie</p>
   <button id="panneau">
     <small>Vierville-sur-Mer</small>
     <strong>Stage au Camping Omaha Beach</strong>
@@ -29,6 +26,8 @@
     <h1>Stage en communication au Flower Camping Omaha Beach</h1>
     <p>20 avril – 12 juin 2026 · Trois missions principales</p>
   </header>
+  <p class="aide">Glissez, utilisez les flèches ou cliquez sur une carte à l’arrière.</p>
+  <nav><button id="prec" aria-label="Mission précédente">‹</button><button id="suiv" aria-label="Mission suivante">›</button></nav>
   <div class="panneaux">
     <article>
       <p class="porte">Mission 1</p>
@@ -74,6 +73,7 @@
 </main>
 <div id="fin"><img id="tampon" src="images/tampon-usa.png" alt="Étape validée"></div>
 <img id="avion" src="images/avion.png" alt="">
-<script src="script-etape5.js?v=5"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script-etape5.js?v=6"></script>
 </body>
 </html>
