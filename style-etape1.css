@@ -128,9 +128,9 @@ body { background-color: #000; overflow: hidden; }
  
 /* =========================
    FENÊTRE "MON APPAREIL PHOTO"
-   À coller tout en bas de style-etape1.css
+   et les autres fenêtres
 ========================= */
-#modal-camera .modal-content { width: 800px; }
+#modal-camera .modal-content, #modal-carnet .modal-content, #modal-clap .modal-content { width: 800px; }
 .rubrique { margin-top: 30px; text-align: left; }
 .rubrique h3 { color: #1a5b8c; font-size: 20px; border-bottom: 2px solid #1a5b8c; padding-bottom: 5px; }
 .modal-content .rubrique p { margin-top: 8px; }
@@ -138,3 +138,7 @@ body { background-color: #000; overflow: hidden; }
 .galerie img, .galerie video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 5px; }
 .galerie video { aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 .galerie figcaption { text-align: center; font-size: 14px; margin-top: 4px; color: #444; }
+.galerie.entiere img, .galerie.entiere video { aspect-ratio: auto; height: auto; max-height: 70vh; object-fit: contain; }
+.galerie.entiere video { background: transparent; }
+.bouton-pdf { display: inline-block; margin-top: 14px; padding: 10px 20px; background: #1a5b8c; color: #fff; border-radius: 5px; text-decoration: none; font-weight: bold; }
+.bouton-pdf:hover, .bouton-pdf:focus-visible { background: #0d2b45; }
