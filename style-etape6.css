@@ -37,4 +37,12 @@ span.tampon{width:auto;padding:3px 8px;border:3px double #62e6ff;border-radius:5
 #controle #startButton{margin-top:30px}
 #ecran>*{visibility:hidden}
 #ecran>.vu{visibility:visible}
- 
+
+/* Désordre dans la valise */
+#ecran { padding: 20px; gap: 6px; }
+#ecran > *:nth-child(2n)   { rotate: -16deg; translate: 0 14px; }
+#ecran > *:nth-child(2n+1) { rotate: 11deg;  translate: 0 -9px; }
+#ecran > *:nth-child(3n)   { rotate: 27deg;  translate: -10px -18px; scale: 1.35; }
+#ecran > *:nth-child(5n)   { rotate: -34deg; translate: 12px 20px;   scale: 0.7; }
+#ecran > *:nth-child(7n+1) { translate: 8px 10px; scale: 1.5; }
+#ecran > *:nth-child(4n+3) { margin: 0 14px; }
