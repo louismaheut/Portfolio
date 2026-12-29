@@ -12,23 +12,6 @@ function placer(n) {
   });
 }
 cartes.forEach((carte, i) => {
-  const [liste, exemple, tags] = ['ul', '.exemple', '.tags'].map(s => carte.querySelector(s));
-  carte.querySelectorAll(':scope > h3').forEach(t => t.remove());
-  const barre = document.createElement('div');
-  barre.className = 'onglets menu';
-  const page = document.createElement('div');
-  [['Mission', liste], ['Résultat', exemple], ['Compétences', tags]].forEach(([nom, contenu], k) => {
-    const b = document.createElement('button');
-    b.textContent = nom;
-    b.onclick = () => {
-      barre.classList.remove('menu');
-      barre.querySelectorAll('button').forEach(x => x.classList.toggle('actif', x === b));
-      page.className = 'page';
-      page.replaceChildren(contenu);
-    };
-    barre.append(b);
-  });
-  carte.append(barre, page);
   carte.addEventListener('click', () => { if (i !== devant) placer(i); });
 });
 placer(0);
