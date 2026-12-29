@@ -38,7 +38,7 @@ ul{padding-left:18px;font-size:15px}
 body.missions #carte{filter:brightness(.45) blur(2px)}
 #voyage{position:fixed;inset:0;z-index:8;pointer-events:none}
 #titre-carte{position:absolute;top:8vh;width:100%;text-align:center;font-size:clamp(17px,3vw,28px);letter-spacing:5px;text-transform:uppercase;text-shadow:0 3px 10px #000}
-#panneau{position:absolute;left:50%;bottom:54%;translate:-50%;width:min(420px,88vw);padding:20px;background:#FF9900;color:#111;border:5px solid #fff;border-radius:10px;cursor:pointer;box-shadow:0 30px 50px #000b;opacity:0;visibility:hidden}
+#panneau{position:absolute;left:50%;bottom:54%;translate:-50%;width:min(420px,88vw);padding:20px;background:#fff;color:#111;border:10px solid #d5121b;border-radius:8px;cursor:pointer;box-shadow:0 30px 50px #000b;opacity:0;visibility:hidden}
 #panneau.pose{visibility:visible;opacity:1;pointer-events:auto;animation:plante .7s cubic-bezier(.2,1.5,.4,1) backwards}
 #panneau::after{content:'';position:absolute;left:50%;top:calc(100% + 5px);width:8px;height:60px;margin-left:-4px;background:linear-gradient(90deg,#777,#ddd,#777)}
 #panneau small,#panneau em{display:block;font:bold 13px Arial;letter-spacing:4px;text-transform:uppercase}
@@ -64,3 +64,12 @@ article:not([data-pos="0"])>*{pointer-events:none}
 .page .exemple b{font-size:26px}
 .page .tags span{font-size:16px;padding:9px 16px}
 @keyframes arrive{from{opacity:0;transform:translateY(14px)}}
+#panneau:hover,#panneau:focus-visible{background:#f1f1f1}
+.onglets.menu{flex:1;flex-direction:column;justify-content:center;gap:14px}
+.onglets.menu button{flex:0;padding:20px;border:2px solid #1d2430;border-radius:6px;background:#fff;color:#111;font-size:19px;box-shadow:0 6px 12px #0003}
+.onglets.menu button:hover{background:#1d2430;color:#fff}
+.onglets.menu+div{display:none}
+h2{font-size:21px}
+#avion{left:0;transform:translateX(100vw)}
+#avion.on{animation:vol 1.8s ease-in-out forwards}
+@keyframes vol{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
