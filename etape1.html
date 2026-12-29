@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Louis Maheut</title>
     <!-- On force le nouveau CSS -->
-    <link rel="stylesheet" href="style-etape1.css?v=6">
+    <link rel="stylesheet" href="style-etape1.css?v=7">
 </head>
 <body style="background-color: #000;">
 
@@ -79,11 +79,52 @@
         </div>
 
         <div id="modal-carnet" class="modal">
-            <div class="modal-content"><button class="close-btn">×</button><h2>MES DOSSIERS</h2></div>
+            <div class="modal-content"><button class="close-btn">×</button><h2>MES DOSSIERS</h2>
+                <ul class="rapports">
+                    <li><a href="documents/Rapport.pdf" target="_blank" rel="noopener">Rapport<span>Ouvrir le PDF</span></a></li>
+                    <li><a href="documents/Rapport-2.pdf" target="_blank" rel="noopener">Rapport-2<span>Ouvrir le PDF</span></a></li>
+                    <li><a href="documents/rapportSAE301.pdf" target="_blank" rel="noopener">rapportSAE301<span>Ouvrir le PDF</span></a></li>
+                    <li><a href="documents/Campagnes%20de%20communication.pdf" target="_blank" rel="noopener">Campagnes de communication<span>Ouvrir le PDF</span></a></li>
+                </ul>
+            </div>
         </div>
 
         <div id="modal-clap" class="modal">
-            <div class="modal-content"><button class="close-btn">×</button><h2>MA POCHETTE DE CRÉATION</h2></div>
+            <div class="modal-content"><button class="close-btn">×</button><h2>MA POCHETTE DE CRÉATION</h2>
+
+                <section class="rubrique">
+                    <h3>Affiche et animation</h3>
+                    <p>Conception d’une affiche A3 et de son animation de 15 secondes autour d’un produit et d’une direction artistique définis en amont, à partir de ma propre photo produit.</p>
+                    <div class="galerie entiere">
+                        <a href="images/affiche-louis-maheut.png" target="_blank" rel="noopener"><img src="images/affiche-louis-maheut.png" alt="Affiche A3" loading="lazy"></a>
+                        <video src="videos/animation-louis-maheut.mp4" controls preload="metadata" playsinline></video>
+                    </div>
+                </section>
+
+                <section class="rubrique">
+                    <h3>La Ferme des Loups</h3>
+                    <p>Réalisation d’un projet de communication fictif pour La Ferme des Loups, une exploitation de maraîchage biologique imaginée pour ce projet étudiant.</p>
+                    <p>L’objectif était de créer une identité visuelle qui reflète les valeurs de la ferme, en associant tradition, modernité et authenticité. J’ai travaillé sur la création du logo et d’une affiche, puis sur leur déclinaison en différents formats : flyer, bannière pour les réseaux sociaux, roll-up et supports web.</p>
+                    <p>Le projet s’appuie sur une ambiance naturelle et conviviale, avec une dominante de vert sauge.</p>
+                    <p><strong>Logiciel utilisé :</strong> Adobe Illustrator.</p>
+                    <div class="galerie entiere">
+                        <a href="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.11.22.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.11.22.png" alt="La Ferme des Loups, visuel 1" loading="lazy"></a>
+                        <a href="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.12.22.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.12.22.png" alt="La Ferme des Loups, visuel 2" loading="lazy"></a>
+                        <a href="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.13.02.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.13.02.png" alt="La Ferme des Loups, visuel 3" loading="lazy"></a>
+                        <a href="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.13.37.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.13.37.png" alt="La Ferme des Loups, visuel 4" loading="lazy"></a>
+                        <a href="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.14.03.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99%C3%A9cran%202026-12-16%20%C3%A0%2012.14.03.png" alt="La Ferme des Loups, visuel 5" loading="lazy"></a>
+                    </div>
+                </section>
+
+                <section class="rubrique">
+                    <h3>Motion design : une nouvelle console</h3>
+                    <p>Réalisation d’un motion design pour annoncer la sortie d’une nouvelle console de jeu vidéo fictive. Ce projet m’a permis de travailler sur la création graphique, l’animation et le montage vidéo afin de présenter le produit de manière dynamique et attractive.</p>
+                    <p><strong>Logiciels utilisés :</strong> Photoshop, Illustrator, After Effects et Premiere Pro.</p>
+                    <div class="galerie entiere">
+                        <video src="videos/motion-console.mp4" controls preload="metadata" playsinline></video>
+                    </div>
+                </section>
+            </div>
         </div>
 
         <!-- L'ÉCRAN DE FIN (PASSEPORT SEUL) -->
@@ -98,13 +139,14 @@
     <!-- On force le nouveau JS -->
     <script src="script-etape1.js?v=5"></script>
     <script>
-        // Met les vidéos en pause quand on ferme la fenêtre
-        const fenetrePhoto = document.getElementById('modal-camera');
-        new MutationObserver(() => {
-            if (!fenetrePhoto.classList.contains('active')) {
-                fenetrePhoto.querySelectorAll('video').forEach(v => v.pause());
-            }
-        }).observe(fenetrePhoto, { attributes: true, attributeFilter: ['class'] });
+        // Met les vidéos en pause quand on ferme une fenêtre
+        document.querySelectorAll('.modal').forEach(fenetre => {
+            new MutationObserver(() => {
+                if (!fenetre.classList.contains('active')) {
+                    fenetre.querySelectorAll('video').forEach(v => v.pause());
+                }
+            }).observe(fenetre, { attributes: true, attributeFilter: ['class'] });
+        });
     </script>
 </body>
 </html>
