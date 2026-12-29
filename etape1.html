@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Louis Maheut</title>
     <!-- On force le nouveau CSS -->
-    <link rel="stylesheet" href="style-etape1.css?v=8">
+    <link rel="stylesheet" href="style-etape1.css?v=9">
 </head>
 <body style="background-color: #000;">
 
@@ -40,34 +40,29 @@
 
                 <section class="rubrique">
                     <h3>Photos</h3>
-                    <p>Une sélection de mes clichés.</p>
-                    <div class="galerie">
-                    <img src="images/photo1.jpg" alt="Photo 1" loading="lazy">
-                    <img src="images/photo2.jpg" alt="Photo 2" loading="lazy">
-                    <img src="images/photo3.jpg" alt="Photo 3" loading="lazy">
-                    <img src="images/photo4.jpg" alt="Photo 4" loading="lazy">
+                    <p>Une sélection de mes clichés récents.</p>
+                    <div class="galerie entiere">
+                        <a href="images/facade.jpg" target="_blank" rel="noopener"><img src="images/facade.jpg" alt="Façade" loading="lazy"></a>
+                        <a href="images/eglise.jpg" target="_blank" rel="noopener"><img src="images/eglise.jpg" alt="Église" loading="lazy"></a>
+                        <a href="images/moulin.jpg" target="_blank" rel="noopener"><img src="images/moulin.jpg" alt="Moulin" loading="lazy"></a>
                     </div>
                 </section>
 
                 <section class="rubrique">
                     <h3>Retouches photo</h3>
                     <p>Comparez l’image d’origine et la version retouchée.</p>
-                    <div class="galerie">
-                    <figure><img src="images/retouche1-avant.jpg" alt="Photo 1 avant retouche" loading="lazy"><figcaption>Avant</figcaption></figure>
-                    <figure><img src="images/retouche1-apres.jpg" alt="Photo 1 après retouche" loading="lazy"><figcaption>Après</figcaption></figure>
+                    <div class="galerie entiere avant-apres">
+                        <a href="images/retouches.png" target="_blank" rel="noopener"><img src="images/retouches.png" alt="Photo avant et après retouche" loading="lazy"></a>
                     </div>
                 </section>
 
-                <!-- À réactiver quand les vidéos seront ajoutées
-                <section class="rubrique">
+                                <section class="rubrique">
                     <h3>Montages vidéo universitaires</h3>
                     <p>Les vidéos réalisées pendant mes études.</p>
                     <div class="galerie">
-                    <video src="videos/universite1.mp4" controls preload="metadata" playsinline></video>
-                    <video src="videos/universite2.mp4" controls preload="metadata" playsinline></video>
+                    <video src="video/vide%CC%81o%20promotionelle%20IUT%20saint-lo%CC%82.mp4" controls preload="metadata" playsinline></video>
                     </div>
                 </section>
-                -->
 
                 <!-- À réactiver quand les vidéos seront ajoutées
                 <section class="rubrique">
@@ -125,12 +120,18 @@
                     <p>L’objectif était de créer une identité visuelle qui reflète les valeurs de la ferme, en associant tradition, modernité et authenticité. J’ai travaillé sur la création du logo et d’une affiche, puis sur leur déclinaison en différents formats : flyer, bannière pour les réseaux sociaux, roll-up et supports web.</p>
                     <p>Le projet s’appuie sur une ambiance naturelle et conviviale, avec une dominante de vert sauge.</p>
                     <p><strong>Logiciel utilisé :</strong> Adobe Illustrator.</p>
-                    <div class="galerie entiere">
-                        <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.11.22.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.11.22.png" alt="La Ferme des Loups, visuel 1" loading="lazy"></a>
-                        <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.12.22.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.12.22.png" alt="La Ferme des Loups, visuel 2" loading="lazy"></a>
-                        <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.13.02.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.13.02.png" alt="La Ferme des Loups, visuel 3" loading="lazy"></a>
-                        <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.13.37.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.13.37.png" alt="La Ferme des Loups, visuel 4" loading="lazy"></a>
-                        <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.14.03.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.14.03.png" alt="La Ferme des Loups, visuel 5" loading="lazy"></a>
+                    <div class="colonnes">
+                        <div class="colonne">
+                            <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.11.22.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.11.22.png" alt="La Ferme des Loups, visuel 1" loading="lazy"></a>
+                        </div>
+                        <div class="colonne">
+                            <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.12.22.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.12.22.png" alt="La Ferme des Loups, visuel 2" loading="lazy"></a>
+                            <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.14.03.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.14.03.png" alt="La Ferme des Loups, visuel 5" loading="lazy"></a>
+                        </div>
+                        <div class="colonne">
+                            <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.13.02.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.13.02.png" alt="La Ferme des Loups, visuel 3" loading="lazy"></a>
+                            <a href="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.13.37.png" target="_blank" rel="noopener"><img src="images/Capture%20d%E2%80%99e%CC%81cran%202026-12-16%20a%CC%80%2012.13.37.png" alt="La Ferme des Loups, visuel 4" loading="lazy"></a>
+                        </div>
                     </div>
                 </section>
 
