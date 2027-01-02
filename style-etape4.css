@@ -139,7 +139,7 @@ body{background:#1a1a1a;overflow:hidden}
 #clue-video{bottom:7vh;right:14%;width:clamp(120px,13vw,200px);--r:5deg}
  
 /* Texte avec des mots partiellement effacés */
-.paper{top:38vh;left:3%;translate:0 2cm; /* descend le bloc de 2 cm */width:clamp(150px,17vw,260px);--r:-3deg;padding:.9rem 1rem;background:repeating-linear-gradient(0deg,transparent 0,transparent 21px,rgba(60,80,120,.22) 21px,rgba(60,80,120,.22) 22px),#f1ead8}
+.paper{top:38vh;left:3%;translate:0 4cm; /* descend le bloc de 2 cm */width:clamp(150px,17vw,260px);--r:-3deg;padding:.9rem 1rem;background:repeating-linear-gradient(0deg,transparent 0,transparent 21px,rgba(60,80,120,.22) 21px,rgba(60,80,120,.22) 22px),#f1ead8}
 .paper p{font:clamp(.7rem,1.05vw,.95rem)/22px "Courier New",monospace;color:#2b2b2b}
 .paper .e{color:transparent;text-shadow:0 0 5px rgba(30,30,30,.75);user-select:none}
  
