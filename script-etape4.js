@@ -1,4 +1,5 @@
 
+
 document.addEventListener('DOMContentLoaded', () => {
     const NEXT_PAGE = 'etape5.html'; // ⇦ remplace par ta prochaine page
     const SECRET = 'COMMUNICATION';
@@ -99,4 +100,42 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = NEXT_PAGE;
     }
 });
- 
+
+// ========== TICKET À GRATTER ==========
+(() => {
+    const canvas = document.getElementById('gratte');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    let gratte = false;
+
+    // Couche argentée
+    const argent = ctx.createLinearGradient(0, 0, 600, 96);
+    ['#8d9299', '#e4e7eb', '#9aa0a8', '#d5d9de', '#858a92'].forEach((c, i) => argent.addColorStop(i / 4, c));
+    ctx.fillStyle = argent;
+    ctx.fillRect(0, 0, 600, 96);
+    ctx.fillStyle = '#3a3f47';
+    ctx.font = 'bold 30px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('✦ GRATTEZ ICI ✦', 300, 58);
+    ctx.globalCompositeOperation = 'destination-out';
+
+    const reveler = () => canvas.classList.add('fini');
+    function frotter(e) {
+        if (!gratte) return;
+        const r = canvas.getBoundingClientRect();
+        ctx.beginPath();
+        ctx.arc((e.clientX - r.left) * 600 / r.width, (e.clientY - r.top) * 96 / r.height, 24, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    canvas.addEventListener('pointerdown', e => { gratte = true; canvas.setPointerCapture(e.pointerId); frotter(e); });
+    canvas.addEventListener('pointermove', frotter);
+    canvas.addEventListener('pointerup', () => {
+        gratte = false;
+        // Plus de la moitié grattée : on découvre tout
+        const p = ctx.getImageData(0, 0, 600, 96).data;
+        let vides = 0;
+        for (let i = 3; i < p.length; i += 64) if (p[i] === 0) vides++;
+        if (vides > p.length / 64 * 0.5) reveler();
+    });
+    canvas.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') reveler(); });
+    document.getElementById('ticket').addEventListener('click', e => e.stopPropagation());
+})();
