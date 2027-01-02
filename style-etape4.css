@@ -114,10 +114,11 @@ body{background:#1a1a1a;overflow:hidden}
     .slot.current,.slot.good,#game-box.wrong{animation:none}
     .clue{transition:none}
 }
+
 #note-3 {
     position: absolute;
-    top: 67%;   /* plus grand = plus bas */
-    left: 48%;  /* plus grand = plus à droite */
+    top: calc(67% + 2cm);
+    left: 48%;
 }
 
 /* ========== TICKET À GRATTER ========== */
@@ -146,7 +147,7 @@ body{background:#1a1a1a;overflow:hidden}
 /* ========== PHRASES ========== */
 .note{position:absolute;z-index:5;width:clamp(110px,12vw,180px);padding:.7rem .9rem;background:#f3e27a;color:#2b2b2b;font:clamp(.7rem,1.05vw,.95rem)/1.35 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;box-shadow:3px 6px 10px rgba(0,0,0,.45)}
 #note-1{top:6vh;left:50%;translate:-50% 0;rotate:-2deg}
-#note-2{top:22vh;right:21%;rotate:2.5deg;background:#f7b6c2}
+#note-2{top:24vh;right:21%;rotate:2.5deg;background:#f7b6c2}
  
 /* ========== LE JEU : la case au milieu ========== */
 #game-box{position:absolute;left:50%;top:50vh;translate:-50% -50%;z-index:30;width:min(92vw,720px);padding:1.4rem 1.6rem 1.2rem;text-align:center;color:#f3d9a8;background:rgba(24,22,20,.9);border:3px solid #f3d9a8;outline:2px dashed rgba(243,217,168,.4);outline-offset:-10px;box-shadow:0 18px 50px rgba(0,0,0,.65)}
