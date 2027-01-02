@@ -214,3 +214,13 @@ body{background:#1a1a1a;overflow:hidden}
     top: 67%;   /* plus grand = plus bas */
     left: 48%;  /* plus grand = plus à droite */
 }
+/* Encadré de réponse plus petit */
+#game-box{width:min(88vw,500px);padding:.8rem 1rem .7rem}
+#game-title{margin-bottom:.6rem;font-size:clamp(.85rem,1.4vw,1.05rem)}
+#word-slots{gap:3px}
+.slot{max-width:30px;font-size:clamp(.85rem,1.6vw,1.15rem);border-bottom-width:3px}
+#feedback{margin-top:.5rem;font-size:.8rem}
+#ticket{max-width:300px;margin-top:.5rem}
+#ticket .zone{height:34px}
+#ticket small{font-size:8px;margin-bottom:3px}
+#ticket strong{font-size:15px}
