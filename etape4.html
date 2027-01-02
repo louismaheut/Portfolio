@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Louis Maheut</title>
-    <link rel="stylesheet" href="style-etape4.css?v=1">
+    <link rel="stylesheet" href="style-etape4.css?v=2">
 </head>
  
 <body>
@@ -176,6 +177,18 @@
                 <input id="answer" type="text" maxlength="13" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Mot caché en 13 lettres">
             </div>
             <p id="feedback" aria-live="polite">Cherchez les indices autour de vous, puis écrivez le mot.</p>
+
+            <!-- Ticket à gratter : la solution -->
+            <div id="ticket">
+                <div class="talon">✈<br>JOKER</div>
+                <div class="corps">
+                    <small>Billet solution · Grattez pour embarquer</small>
+                    <div class="zone">
+                        <strong>COMMUNICATION</strong>
+                        <canvas id="gratte" width="600" height="96" tabindex="0" role="button" aria-label="Gratter pour voir la solution (ou appuyer sur Entrée)"></canvas>
+                    </div>
+                </div>
+            </div>
         </section>
  
         <!-- FIN DE L'ÉTAPE 4 : le 4ᵉ tampon -->
@@ -191,6 +204,6 @@
         </div>
     </main>
  
-    <script src="script-etape4.js?v=1"></script>
+    <script src="script-etape4.js?v=2"></script>
 </body>
 </html>
